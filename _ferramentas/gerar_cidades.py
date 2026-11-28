@@ -4,6 +4,7 @@
 # Solicitante: 1.home.automation.technology@gmail.com
 # Este aviso é obrigatório e não deve ser removido.
 """Gera as páginas de SEO local: /automacao-residencial-<cidade>/index.html
+e as páginas por serviço: /<serviço>/index.html (lista SERVICOS).
 
 Uso (na raiz do site):  python3 _ferramentas/gerar_cidades.py
 Para mudar um texto, edite CIDADES abaixo e rode de novo. Não edite os HTML gerados à mão.
@@ -190,13 +191,269 @@ CIDADES = [
     },
 ]
 
+# Páginas por serviço: /<slug>/ (2026-11-28). "card" = ícone, título e resumo do cartão
+# que aparece nas outras páginas com o link "Saiba mais".
 SERVICOS = [
-    ("lightbulb", "Iluminação Inteligente", "Cenas, horários e controle por voz. Sem trocar sua instalação inteira."),
-    ("camera-video", "Segurança e Câmeras", "Câmeras no celular com alerta de movimento e gravação na nuvem ou local."),
-    ("door-open", "Portão e Fechadura", "Abra pelo app, libere visitas de longe e saiba quem entrou."),
-    ("thermometer-sun", "Clima", "Ar-condicionado no celular, com a casa fresca quando você chegar."),
-    ("speaker", "Som e Home Cinema", "Música em cada ambiente e cinema em casa com um toque."),
-    ("window-sidebar", "Cortinas e Persianas", "Abrem com o sol, fecham à noite, ou quando você mandar."),
+    {
+        "slug": "iluminacao-inteligente",
+        "card": ("lightbulb", "Iluminação Inteligente", "Cenas, horários e controle por voz, sem trocar a instalação inteira."),
+        "titulo": "Iluminação Inteligente em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Iluminação inteligente para casas e apartamentos em Lagoa Santa, Vespasiano, Pedro Leopoldo e região: cenas, dimerização, horários, sensores e controle por voz, sem quebrar parede.",
+        "selo": "Iluminação",
+        "h1": 'Iluminação <span class="grad">inteligente</span>',
+        "sub": "A luz certa para cada momento, com um toque no celular, pela voz ou sozinha no horário certo.",
+        "cta": "Quero iluminação inteligente",
+        "h2": "Luz que se ajusta à sua rotina",
+        "intro": [
+            "Com a iluminação automatizada você cria cenas como \"Jantar\", \"Filme\" e \"Boa noite\": um comando e a casa inteira muda, com cada luz na intensidade certa.",
+            "Na maioria das casas não precisa quebrar parede. Os módulos vão atrás dos interruptores que você já tem, e eles continuam funcionando normalmente.",
+        ],
+        "destaques": [
+            ("sliders", "Cenas e dimerização", "Intensidade e cor de cada luz ajustadas para o momento."),
+            ("clock", "Horários e sensores", "Acende ao anoitecer, apaga quando o cômodo fica vazio."),
+            ("mic", "Pela voz", "Alexa e Google Assistente controlam tudo."),
+        ],
+        "depoimento": ("Atendimento ao cliente excelente. Serviço impecável.", "Lourdes Barbosa", "Avaliação no Google"),
+        "faq": [
+            ("Preciso trocar os interruptores?", "Na maioria dos casos, não. Instalamos módulos atrás dos interruptores atuais, que continuam funcionando."),
+            ("Funciona se a internet cair?", "Sim. As cenas e os interruptores funcionam na rede da casa. Só o controle de fora de casa espera a internet voltar."),
+            ("Dá para começar por um cômodo só?", "Dá. Muita gente começa pela sala ou pela área externa e expande depois, usando o mesmo aplicativo."),
+        ],
+    },
+    {
+        "slug": "seguranca-e-cameras",
+        "card": ("shield-lock", "Segurança Integrada", "Câmeras, sensores e alertas no celular, de onde você estiver."),
+        "titulo": "Câmeras e Segurança Residencial em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Instalação de câmeras de segurança, sensores e alarmes integrados em Lagoa Santa e região: veja sua casa no celular, receba alertas de movimento e grave na nuvem ou no local.",
+        "selo": "Segurança",
+        "h1": 'Câmeras e <span class="grad">segurança integrada</span>',
+        "sub": "Veja sua casa pelo celular, receba alertas na hora e saiba o que aconteceu enquanto você estava fora.",
+        "cta": "Quero mais segurança em casa",
+        "h2": "Sua casa vigiada, de onde você estiver",
+        "intro": [
+            "Câmeras, sensores de porta e de movimento trabalham juntos. Se algo acontecer, você recebe o aviso no celular e já abre a imagem da câmera certa.",
+            "A segurança conversa com o resto da casa: as luzes acendem quando detectam movimento à noite e, quando você viaja, a casa simula presença.",
+        ],
+        "destaques": [
+            ("camera-video", "Câmeras no celular", "Imagem ao vivo e gravações de qualquer lugar."),
+            ("bell", "Alertas na hora", "Movimento, porta aberta ou sensor disparado avisam no celular."),
+            ("hdd", "Gravação local ou na nuvem", "Você escolhe onde ficam as imagens."),
+        ],
+        "depoimento": ("Parabéns, excelente profissional! Sério, responsável e inovador!", "Davidson Coelho", "Avaliação no Google"),
+        "faq": [
+            ("As câmeras gravam sem internet?", "Com gravação local, sim. A internet só é necessária para ver as imagens de fora de casa."),
+            ("Consigo ver as câmeras de mais de um celular?", "Sim. Toda a família pode ter acesso, cada um com o próprio login."),
+            ("Vocês aproveitam câmeras que eu já tenho?", "Avaliamos na visita técnica. Muitas câmeras atuais podem ser integradas ao sistema."),
+        ],
+    },
+    {
+        "slug": "portao-e-fechadura-digital",
+        "card": ("door-open", "Portões e Acesso", "Portão e fechadura no celular, com acesso temporário para visitas."),
+        "titulo": "Portão pelo Celular e Fechadura Digital em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Automação de portão pelo celular e instalação de fechadura digital em Lagoa Santa e região: abra de longe, libere visitas com acesso temporário e saiba quem entrou.",
+        "selo": "Portões e acesso",
+        "h1": 'Portão no celular e <span class="grad">fechadura digital</span>',
+        "sub": "Abra o portão de longe, libere a entrada de quem você quiser e saiba quem entrou, sem chave e sem controle remoto.",
+        "cta": "Quero abrir o portão pelo celular",
+        "h2": "Sem chave, sem controle perdido",
+        "intro": [
+            "O portão passa a abrir pelo celular, pela voz ou por uma cena: chegou em casa à noite, o portão abre e as luzes da garagem acendem.",
+            "Com a fechadura digital você entra com senha, digital ou celular. Para a diarista ou um prestador, crie um acesso que só vale no dia e no horário combinados.",
+        ],
+        "destaques": [
+            ("phone", "Abra de qualquer lugar", "Libere a entrada mesmo sem estar em casa."),
+            ("key", "Acesso temporário", "Senhas que valem só no horário que você definir."),
+            ("journal-text", "Histórico", "Saiba quem entrou e quando."),
+        ],
+        "depoimento": ("Trabalho impecável, vale muito a pena contratar a Home Automation.", "Elisangela Barboza", "Avaliação no Google"),
+        "faq": [
+            ("Funciona com o motor de portão que eu já tenho?", "Na maioria dos casos, sim. Instalamos um módulo no motor atual, sem trocar o portão."),
+            ("E se acabar a bateria da fechadura digital?", "A fechadura avisa com antecedência quando a bateria está baixa e tem entrada de emergência para não deixar ninguém do lado de fora."),
+            ("O controle remoto antigo continua funcionando?", "Sim. O celular vira mais uma forma de abrir, sem tirar as que você já usa."),
+        ],
+    },
+    {
+        "slug": "climatizacao-automatica",
+        "card": ("thermometer-sun", "Climatização Automática", "Ar-condicionado no celular, com a casa na temperatura certa quando você chegar."),
+        "titulo": "Climatização Automática e Ar-Condicionado no Celular | Home Automation Technology",
+        "descricao": "Automação de ar-condicionado em Lagoa Santa e região: ligue pelo celular ou pela voz, programe horários por cômodo e economize energia.",
+        "selo": "Climatização",
+        "h1": 'Climatização <span class="grad">automática</span>',
+        "sub": "Chegue em casa com o quarto já na temperatura certa e nunca mais deixe o ar ligado à toa.",
+        "cta": "Quero automatizar meu ar-condicionado",
+        "h2": "Conforto sem desperdício",
+        "intro": [
+            "O ar-condicionado passa a ser controlado pelo celular ou pela voz, em qualquer cômodo, mesmo os aparelhos que só têm controle remoto.",
+            "Programe horários e regras: o quarto esfria meia hora antes de dormir, e o ar desliga sozinho se uma janela ficar aberta ou se ninguém estiver em casa.",
+        ],
+        "destaques": [
+            ("phone", "No celular e pela voz", "Ligue, desligue e ajuste de qualquer lugar."),
+            ("clock", "Horários por cômodo", "Cada ambiente na temperatura certa, na hora certa."),
+            ("lightning-charge", "Economia de energia", "Desliga sozinho quando não tem ninguém."),
+        ],
+        "depoimento": ("Muito, muito bom o seu trabalho. Recomendo a todos.", "Elaine Gonçalves", "Avaliação no Google"),
+        "faq": [
+            ("Funciona com meu ar-condicionado atual?", "Na grande maioria, sim. Aparelhos com controle remoto infravermelho podem ser automatizados sem troca."),
+            ("Preciso de um aparelho por cômodo?", "Um pequeno módulo em cada cômodo com ar-condicionado. Ele fica discreto, perto do aparelho."),
+            ("Dá para economizar energia?", "Sim. Desligar automaticamente quando ninguém está no cômodo evita horas de ar ligado à toa."),
+        ],
+    },
+    {
+        "slug": "som-ambiente",
+        "card": ("speaker", "Sonorização de Ambientes", "Música em cada cômodo, controlada pelo celular."),
+        "titulo": "Som Ambiente e Sonorização Residencial em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Som ambiente para casas em Lagoa Santa e região: música em cada cômodo, área gourmet e piscina, controlada pelo celular ou pela voz, com caixas embutidas e discretas.",
+        "selo": "Som ambiente",
+        "h1": 'Som <span class="grad">ambiente</span> na casa toda',
+        "sub": "A música certa em cada ambiente, do jantar tranquilo à festa na área gourmet, com um toque no celular.",
+        "cta": "Quero som ambiente",
+        "h2": "Música em cada canto da casa",
+        "intro": [
+            "Caixas embutidas no teto ou na parede levam o som para a sala, a cozinha, a varanda e a área da piscina, sem fios aparentes.",
+            "Cada ambiente pode tocar uma música diferente, ou a casa inteira a mesma. Tudo pelo celular, com Spotify e outros aplicativos, ou pela voz.",
+        ],
+        "destaques": [
+            ("music-note-beamed", "Um som por ambiente", "Cada cômodo com a sua música e o seu volume."),
+            ("speaker", "Caixas discretas", "Embutidas no teto ou na parede, sem fios à mostra."),
+            ("phone", "Pelo celular", "Spotify e outros apps, ou comandos de voz."),
+        ],
+        "depoimento": ("A melhor empresa de automação residencial 👏🏻👏🏻👏🏻 Recomendo de olhos fechados!", "Rute Ester", "Avaliação no Google"),
+        "faq": [
+            ("Precisa quebrar parede ou forro?", "Depende do imóvel. Em casas em obra deixamos tudo embutido; em casas prontas usamos o forro ou soluções sem quebra."),
+            ("Funciona na área externa e na piscina?", "Sim. Usamos caixas próprias para áreas externas, resistentes a sol e chuva."),
+            ("Posso usar o Spotify?", "Pode. O sistema toca Spotify e outros aplicativos de música direto do celular."),
+        ],
+    },
+    {
+        "slug": "cortinas-e-persianas-automatizadas",
+        "card": ("window-sidebar", "Cortinas e Persianas", "Abrem com o sol, fecham à noite ou quando você mandar."),
+        "titulo": "Cortinas e Persianas Automatizadas em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Automação de cortinas e persianas em Lagoa Santa e região: motores silenciosos, controle pelo celular ou pela voz e horários programados para abrir e fechar.",
+        "selo": "Cortinas e persianas",
+        "h1": 'Cortinas e persianas <span class="grad">automatizadas</span>',
+        "sub": "Controle a luz natural com um toque: as cortinas abrem de manhã, fecham à noite e se ajustam ao sol.",
+        "cta": "Quero cortinas automatizadas",
+        "h2": "A luz natural do jeito que você quer",
+        "intro": [
+            "Motores silenciosos abrem e fecham cortinas e persianas pelo celular, pela voz ou em horários programados.",
+            "Elas entram nas cenas da casa: no \"Filme\", a cortina fecha e a luz baixa; de manhã, abrem devagar para você acordar com luz natural.",
+        ],
+        "destaques": [
+            ("volume-mute", "Motores silenciosos", "Movimento suave, sem barulho."),
+            ("brightness-high", "Programadas pelo sol", "Abrem e fecham em horários ou conforme a luz."),
+            ("mic", "Pela voz", "\"Alexa, fechar a cortina da sala.\""),
+        ],
+        "depoimento": ("Trabalho de qualidade e excelência.", "Rogerio Barbosa Ferreira", "Avaliação no Google"),
+        "faq": [
+            ("Dá para automatizar a cortina que eu já tenho?", "Em muitos casos, sim. Avaliamos o trilho e o tecido na visita técnica."),
+            ("E se faltar energia?", "A cortina pode ser aberta e fechada na mão, e volta a funcionar sozinha quando a energia volta."),
+            ("Funciona em persiana externa e toldo?", "Sim. Persianas, rolôs, blackouts e toldos podem ser motorizados."),
+        ],
+    },
+    {
+        "slug": "home-cinema",
+        "card": ("film", "Home Cinema", "Uma cena e a sala se prepara: luz baixa, cortina fechada, som e tela prontos."),
+        "titulo": "Home Cinema e Home Theater em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Projeto e instalação de home cinema em Lagoa Santa e região: som envolvente, tela ou projetor e uma cena que prepara a sala inteira com um toque.",
+        "selo": "Home cinema",
+        "h1": 'Home <span class="grad">cinema</span> de verdade',
+        "sub": "Sinta cada detalhe, ouça cada sussurro. Um toque e a sala inteira se prepara para o filme.",
+        "cta": "Quero um home cinema",
+        "h2": "Cinema em casa, com um toque",
+        "intro": [
+            "Projetamos o home cinema para a sua sala: posição das caixas, tela ou projetor e o som ajustado para o tamanho do ambiente.",
+            "Com a automação, a cena \"Filme\" baixa as luzes, fecha a cortina, liga a TV e o som na entrada certa. Sem cinco controles remotos.",
+        ],
+        "destaques": [
+            ("speaker", "Som envolvente", "Caixas posicionadas para o seu ambiente."),
+            ("magic", "Cena \"Filme\"", "Luz, cortina, TV e som prontos com um toque."),
+            ("controller", "Um controle só", "Tudo no celular ou em um único controle."),
+        ],
+        "depoimento": ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google"),
+        "faq": [
+            ("Preciso de uma sala só para o cinema?", "Não. A maioria dos projetos é na própria sala de TV, com caixas discretas."),
+            ("Vocês aproveitam a TV e o som que eu já tenho?", "Avaliamos na visita. Muitas vezes dá para integrar o que você já tem e completar o resto."),
+            ("Dá para controlar tudo pela voz?", "Sim. \"Alexa, modo cinema\" e a sala inteira se prepara."),
+        ],
+    },
+    {
+        "slug": "controle-por-voz-alexa-google",
+        "card": ("mic", "Controle por Voz", "Alexa e Google Assistente controlando a casa inteira."),
+        "titulo": "Casa com Alexa e Google Assistente: Controle por Voz | Home Automation Technology",
+        "descricao": "Integração da casa com Alexa e Google Assistente em Lagoa Santa e região: luzes, cortinas, ar-condicionado, portão e cenas controlados pela voz.",
+        "selo": "Controle por voz",
+        "h1": 'Sua casa obedecendo <span class="grad">à sua voz</span>',
+        "sub": "Luzes, cortinas, ar, som e portão com comandos simples para a Alexa ou o Google Assistente.",
+        "cta": "Quero controlar a casa pela voz",
+        "h2": "Fale, e a casa responde",
+        "intro": [
+            "Integramos a casa inteira com a Alexa ou o Google Assistente: \"Alexa, boa noite\" apaga as luzes, fecha as cortinas e liga o ar do quarto.",
+            "A voz é uma forma a mais de controlar. Os interruptores, o celular e as automações continuam funcionando.",
+        ],
+        "destaques": [
+            ("chat-dots", "Comandos simples", "Fale do jeito que você já fala."),
+            ("collection", "Cenas pela voz", "Um comando muda a casa inteira."),
+            ("people", "Para toda a família", "Fácil até para quem não gosta de tecnologia."),
+        ],
+        "depoimento": ("Desde o primeiro contato, o atendimento foi impecável. A equipe entendeu exatamente o que eu queria e superou todas as minhas expectativas. O pós-venda também é excelente, sempre dispostos a ajudar. Serviço de primeira qualidade!", "Gilberto B.", "Pedro Leopoldo"),
+        "faq": [
+            ("Funciona com Alexa e com Google?", "Sim. Integramos com os dois. Você escolhe o que preferir, ou usa os dois."),
+            ("Já tenho uma Echo Dot. Aproveita?", "Aproveita. Os dispositivos que você já tem entram no sistema."),
+            ("E se a assistente não entender?", "O celular e os interruptores continuam funcionando. A voz é só mais uma opção."),
+        ],
+    },
+    {
+        "slug": "automacao-de-piscina",
+        "card": ("water", "Automação de Piscina", "Cascata, iluminação e hidromassagem com um toque."),
+        "titulo": "Automação de Piscina em Lagoa Santa e Região | Home Automation Technology",
+        "descricao": "Automação de piscina em Lagoa Santa e região: cascata, iluminação, bomba, aquecimento e hidromassagem controlados pelo celular, com horários programados.",
+        "selo": "Piscina",
+        "h1": 'Automação de <span class="grad">piscina</span>',
+        "sub": "Cascata, iluminação, filtragem e hidromassagem com um toque no celular, ou no horário programado.",
+        "cta": "Quero automatizar minha piscina",
+        "h2": "A piscina pronta quando você chega",
+        "intro": [
+            "Ligue a cascata, a iluminação e a hidromassagem pelo celular, sem ir até a casa de máquinas.",
+            "A filtragem roda sozinha nos horários programados, e a área da piscina entra nas cenas: em \"Festa\", liga a luz da piscina, o som da área gourmet e a cascata.",
+        ],
+        "destaques": [
+            ("droplet", "Cascata e hidro", "Liga e desliga pelo celular."),
+            ("lightbulb", "Iluminação da piscina", "Cores e cenas para cada ocasião."),
+            ("clock", "Filtragem programada", "A bomba roda sozinha no horário certo."),
+        ],
+        "depoimento": ("Profissional super competente, honesto e com opções de produtos. Super indico.", "Flavio Rabelo", "Avaliação no Google"),
+        "faq": [
+            ("Funciona com a bomba e o quadro que eu já tenho?", "Na maioria dos casos, sim. Instalamos módulos no quadro da casa de máquinas."),
+            ("Dá para programar a filtragem?", "Sim. A bomba liga e desliga sozinha nos horários que você definir."),
+            ("Posso ligar o aquecimento antes de chegar?", "Se a piscina tiver aquecedor elétrico ou bomba de calor, dá para ligar pelo celular antes de chegar."),
+        ],
+    },
+    {
+        "slug": "portaria-inteligente-condominio",
+        "card": ("buildings", "Portaria de Condomínio", "Sentinel: o morador abre o portão pelo celular, com histórico e controle de acesso."),
+        "titulo": "Portaria Inteligente para Condomínios: Portão pelo Celular | Home Automation Technology",
+        "descricao": "Sentinel, a portaria inteligente da HAT para condomínios em Lagoa Santa e região: o morador abre o portão pelo celular, com cadastro aprovado pela administração, histórico e relatórios.",
+        "selo": "Para condomínios · Sentinel",
+        "h1": 'Portaria inteligente para <span class="grad">condomínios</span>',
+        "sub": "Com o Sentinel, cada morador autorizado abre o portão pelo celular, e a administração controla quem entra, quando e por onde.",
+        "cta": "Quero o Sentinel no meu condomínio",
+        "h2": "O celular vira a chave do condomínio",
+        "intro": [
+            "O Sentinel é o sistema da HAT para condomínios. O morador abre o portão de entrada ou de saída com um toque no celular e recebe a confirmação na hora.",
+            "A administração aprova cada cadastro e pode pausar ou remover o acesso de um morador ou de uma casa inteira em segundos. Cada abertura fica registrada.",
+        ],
+        "destaques": [
+            ("person-check", "Cadastro com aprovação", "Só entra quem a administração liberou."),
+            ("journal-text", "Histórico e relatório", "Cada abertura registrada, com relatório em PDF."),
+            ("hdd-network", "Na rede do condomínio", "Comando direto ao portão, com backup diário e aviso se algo sair do ar."),
+        ],
+        "depoimento": ("Contratar a Home Automation Technology foi a melhor decisão para a nossa casa. O nível de conforto e praticidade que ganhamos no dia a dia é surreal. A equipe foi extremamente profissional e atenciosa, desde o planejamento até a instalação final. Recomendo de olhos fechados!", "Hélio Ferreira", "Condomínio Estâncias da Serra, Lagoa Santa"),
+        "faq": [
+            ("Precisa trocar o portão ou o motor?", "Não. O Sentinel é ligado aos motores que o condomínio já tem."),
+            ("E os moradores que não usam celular?", "Definimos isso com a administração na implantação. O celular pode ser mais uma forma de abrir, sem tirar os controles em uso."),
+            ("A administração recebe comunicados e relatórios?", "Sim. Os relatórios saem em PDF, e os comunicados da administração chegam direto no celular dos moradores."),
+        ],
+    },
 ]
 
 e = html.escape
@@ -206,17 +463,35 @@ def zap(texto):
     return f"https://wa.me/{ZAP}?text={quote(texto)}"
 
 
-def pagina(c):
-    url = f"{SITE}/automacao-residencial-{c['slug']}/"
-    msg = f"Olá! Vi o site e quero um projeto de automação para minha casa em {c['nome']}."
-    ev = c["slug"].replace("-", "_")
+def url_servico(sv):
+    return f"/{sv['slug']}/"
+
+
+def cartoes(lista):
+    return "\n".join(
+        f'                    <div class="col-lg-4 col-md-6"><div class="servico-card"><i class="icon bi bi-{sv["card"][0]}"></i><h3>{sv["card"][1]}</h3><p>{sv["card"][2]}</p>'
+        f'<a class="saiba-mais stretched-link" href="{url_servico(sv)}">Saiba mais <i class="bi bi-arrow-right"></i></a></div></div>' for sv in lista)
+
+
+def pagina(c, tipo="cidade"):
+    cidade = tipo == "cidade"
+    nome = c["nome"] if cidade else c["card"][1]
+    url = f"{SITE}/automacao-residencial-{c['slug']}/" if cidade else f"{SITE}{url_servico(c)}"
+    msg = (f"Olá! Vi o site e quero um projeto de automação para minha casa em {nome}." if cidade
+           else f"Olá! Vi o site e quero saber mais sobre {nome.lower()}.")
+    x = c["slug"].replace("-", "_")
+    ev, ev_fim, ev_flut = ((f"cidade_{x}", f"cidade_{x}_fim", f"flutuante_{x}") if cidade
+                           else (f"servico_{x}", f"servico_{x}_fim", f"flutuante_servico_{x}"))
+    trilha = f"Automação residencial em {nome}" if cidade else nome
+    area = ({"@type": "City", "name": nome, "address": {"@type": "PostalAddress", "addressRegion": "MG", "addressCountry": "BR"}} if cidade
+            else [{"@type": "City", "name": o["nome"]} for o in CIDADES])
     schema_negocio = {
         "@context": "https://schema.org",
         "@type": "Service",
-        "serviceType": "Automação residencial",
-        "name": f"Automação residencial em {c['nome']}",
+        "serviceType": "Automação residencial" if cidade else nome,
+        "name": trilha,
         "url": url,
-        "areaServed": {"@type": "City", "name": c["nome"], "address": {"@type": "PostalAddress", "addressRegion": "MG", "addressCountry": "BR"}},
+        "areaServed": area,
         "provider": {
             "@type": "LocalBusiness", "name": "Home Automation Technology", "url": f"{SITE}/",
             "telephone": "+5531995012927", "image": f"{SITE}/images/logo-original.jpeg",
@@ -231,7 +506,7 @@ def pagina(c):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": f"Automação residencial em {c['nome']}", "item": url},
+            {"@type": "ListItem", "position": 2, "name": trilha, "item": url},
         ],
     }
     j = lambda o: json.dumps(o, ensure_ascii=False, indent=1)
@@ -239,8 +514,7 @@ def pagina(c):
     intro = "\n".join(f"                        <p>{p}</p>" for p in c["intro"])
     destaques = "\n".join(
         f'                            <li><i class="bi bi-{i}"></i><div><b>{t}</b><span>{d}</span></div></li>' for i, t, d in c["destaques"])
-    servicos = "\n".join(
-        f'                    <div class="col-lg-4 col-md-6"><div class="servico-card"><i class="icon bi bi-{i}"></i><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in SERVICOS)
+    servicos = cartoes([sv for sv in SERVICOS if sv is not c and (not cidade or sv["slug"] != "portaria-inteligente-condominio")])
     dt, dn, do = c["depoimento"]
     do_html = '<i class="bi bi-google"></i> Avaliação no Google' if do == "Avaliação no Google" else e(do)
     faq = "\n".join(
@@ -251,6 +525,15 @@ def pagina(c):
     atual = ' aria-current="page"'
     outras = "".join(
         f'<a href="/automacao-residencial-{o["slug"]}/"{atual if o is c else ""}>{o["nome"]}</a>' for o in CIDADES)
+    rod_cidades = "".join(f'<a href="/automacao-residencial-{o["slug"]}/">{o["nome"]}</a>' for o in CIDADES)
+    rod_servicos = "".join(f'<a href="{url_servico(sv)}">{sv["card"][1]}</a>' for sv in SERVICOS)
+    cta = f"Quero um projeto em {nome}" if cidade else c["cta"]
+    sobre, h2 = ((f"{nome} e região", f"Automação pensada para as casas de {nome}") if cidade else ("Como funciona", c["h2"]))
+    sol_sobre, sol_h2, sol_p = (("Soluções", "O que dá para automatizar na sua casa", "Tudo em um só aplicativo, com Alexa e Google, e funcionando mesmo se a internet cair.") if cidade
+                                else ("Outras soluções", "Combine com o resto da casa", "Cada solução funciona sozinha e fica ainda melhor integrada, tudo em um só aplicativo."))
+    faq_h2 = f"Perguntas de quem mora em {nome}" if cidade else f"Perguntas sobre {nome.lower()}"
+    fim_h2 = f"Vamos projetar a sua casa em {nome}?" if cidade else "Vamos conversar sobre o seu projeto?"
+    lista_txt = "Também atendemos:" if cidade else "Atendemos em:"
 
     return f'''<!DOCTYPE html>
 <!-- Gerado por _ferramentas/gerar_cidades.py. Não edite à mão: edite o script e rode de novo. -->
@@ -321,14 +604,14 @@ def pagina(c):
     <main>
         <section class="hero hero-cidade">
             <div class="container">
-                <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › Automação residencial em {c["nome"]}</nav>
+                <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › {trilha}</nav>
                 <div class="row">
                     <div class="col-lg-9 hero-texto">
                         <span class="selo"><span class="led"></span> {e(c["selo"])}</span>
                         <h1>{c["h1"]}</h1>
                         <p class="hero-sub">{e(c["sub"])}</p>
                         <div class="hero-ctas">
-                            <a href="{zap(msg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whats btn-lg" data-evento="whatsapp_cidade_{ev}"><i class="bi bi-whatsapp"></i> Quero um projeto em {c["nome"]}</a>
+                            <a href="{zap(msg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whats btn-lg" data-evento="whatsapp_{ev}"><i class="bi bi-whatsapp"></i> {e(cta)}</a>
                             <a href="/#simulador" class="btn btn-contorno btn-lg"><i class="bi bi-calculator"></i> Montar meu projeto</a>
                         </div>
                     </div>
@@ -340,8 +623,8 @@ def pagina(c):
             <div class="container">
                 <div class="row gy-5 align-items-center">
                     <div class="col-lg-6 cidade-texto revela">
-                        <span class="sobretitulo">{c["nome"]} e região</span>
-                        <h2 class="mt-2 mb-4">Automação pensada para as casas de {c["nome"]}</h2>
+                        <span class="sobretitulo">{e(sobre)}</span>
+                        <h2 class="mt-2 mb-4">{e(h2)}</h2>
 {intro}
                     </div>
                     <div class="col-lg-6 revela" style="--atraso:.1s">
@@ -356,9 +639,9 @@ def pagina(c):
         <section id="solucoes">
             <div class="container">
                 <div class="titulo-secao revela">
-                    <span class="sobretitulo">Soluções</span>
-                    <h2>O que dá para automatizar na sua casa</h2>
-                    <p>Tudo em um só aplicativo, com Alexa e Google, e funcionando mesmo se a internet cair.</p>
+                    <span class="sobretitulo">{sol_sobre}</span>
+                    <h2>{sol_h2}</h2>
+                    <p>{sol_p}</p>
                 </div>
                 <div class="row g-4 revela">
 {servicos}
@@ -386,7 +669,7 @@ def pagina(c):
             <div class="container">
                 <div class="titulo-secao revela">
                     <span class="sobretitulo">Dúvidas</span>
-                    <h2>Perguntas de quem mora em {c["nome"]}</h2>
+                    <h2>{e(faq_h2)}</h2>
                 </div>
                 <div class="accordion faq-lista revela" id="faqCidade">
 {faq}
@@ -397,17 +680,17 @@ def pagina(c):
         <section>
             <div class="container text-center">
                 <div class="titulo-secao revela">
-                    <h2>Vamos projetar a sua casa em {c["nome"]}?</h2>
+                    <h2>{e(fim_h2)}</h2>
                     <p>Conte o que você imagina. A gente responde com ideias e um orçamento sob medida.</p>
                 </div>
-                <a href="{zap(msg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whats btn-lg revela" data-evento="whatsapp_cidade_{ev}_fim"><i class="bi bi-whatsapp"></i> Chamar no WhatsApp</a>
-                <p class="mt-5 mb-3 text-white-50">Também atendemos:</p>
+                <a href="{zap(msg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whats btn-lg revela" data-evento="whatsapp_{ev_fim}"><i class="bi bi-whatsapp"></i> Chamar no WhatsApp</a>
+                <p class="mt-5 mb-3 text-white-50">{lista_txt}</p>
                 <nav class="cidades-links" aria-label="Cidades atendidas">{outras}</nav>
             </div>
         </section>
     </main>
 
-    <a href="{zap(msg)}" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Fale conosco pelo WhatsApp" data-evento="whatsapp_flutuante_{ev}">
+    <a href="{zap(msg)}" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Fale conosco pelo WhatsApp" data-evento="whatsapp_{ev_flut}">
         <i class="bi bi-whatsapp"></i>
     </a>
 
@@ -429,6 +712,8 @@ def pagina(c):
                     <a href="mailto:1.home.automation.technology@gmail.com" class="footer-social" aria-label="E-mail"><i class="bi bi-envelope"></i></a>
                 </div>
             </div>
+            <nav class="footer-cidades" aria-label="Serviços">Serviços: {rod_servicos}</nav>
+            <nav class="footer-cidades" aria-label="Cidades atendidas">Automação residencial em: {rod_cidades}</nav>
             <div class="footer-base">
                 <span>© <span id="ano">{date.today().year}</span> Home Automation Technology. Todos os direitos reservados.</span>
                 <span><a href="/privacidade.html">Política de Privacidade</a> · <button type="button" class="link-cookies" data-cookies>Preferências de cookies</button></span>
@@ -446,7 +731,8 @@ def pagina(c):
 def sitemap():
     hoje = date.today().isoformat()
     urls = [(f"{SITE}/", "monthly", "1.0")] + [
-        (f"{SITE}/automacao-residencial-{c['slug']}/", "monthly", "0.8") for c in CIDADES]
+        (f"{SITE}/automacao-residencial-{c['slug']}/", "monthly", "0.8") for c in CIDADES] + [
+        (f"{SITE}{url_servico(sv)}", "monthly", "0.8") for sv in SERVICOS]
     corpo = "\n".join(
         f"    <url>\n        <loc>{u}</loc>\n        <lastmod>{hoje}</lastmod>\n        <changefreq>{f}</changefreq>\n        <priority>{p}</priority>\n    </url>"
         for u, f, p in urls)
@@ -459,6 +745,12 @@ if __name__ == "__main__":
         os.makedirs(pasta, exist_ok=True)
         with open(os.path.join(pasta, "index.html"), "w", encoding="utf-8") as f:
             f.write(pagina(c))
+        print("ok", pasta)
+    for sv in SERVICOS:
+        pasta = os.path.join(RAIZ, sv["slug"])
+        os.makedirs(pasta, exist_ok=True)
+        with open(os.path.join(pasta, "index.html"), "w", encoding="utf-8") as f:
+            f.write(pagina(sv, "servico"))
         print("ok", pasta)
     with open(os.path.join(RAIZ, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap())

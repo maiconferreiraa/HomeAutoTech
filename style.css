@@ -713,3 +713,9 @@ section { padding: 96px 0; position: relative; }
 .aviso-cookies a { color: var(--ciano); }
 .aviso-cookies .botoes { display: flex; gap: 10px; justify-content: flex-end; }
 .link-cookies { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Páginas por serviço (2026-11-28): link "Saiba mais" nos cartões (o cartão inteiro é clicável) */
+.servico-card .saiba-mais { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: .9rem; font-weight: 600; color: var(--ciano); text-decoration: none; }
+.servico-card .saiba-mais i { transition: transform .2s; }
+.servico-card:hover .saiba-mais i { transform: translateX(4px); }
+.footer-cidades + .footer-cidades { margin-top: 0; padding-top: 6px; border-top: 0; }

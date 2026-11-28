@@ -150,6 +150,8 @@ tr:hover td { background: rgba(255,255,255,.02); }
         whatsapp_diferencial: 'Diferenciais (HA/Sentinel)', formulario: 'Formulário "Quero ser chamado"', '(not set)': 'Sem botão identificado' };
     function nomeBotao(k) {
         if (BOTOES[k]) return BOTOES[k];
+        var s = /^whatsapp_(?:flutuante_)?servico_([a-z_]+?)(_fim)?$/.exec(k);
+        if (s) return 'Serviço: ' + s[1].replace(/_/g, ' ') + (s[2] ? ' (fim)' : '') + (k.indexOf('flutuante') > 0 ? ' (flutuante)' : '');
         var m = /^whatsapp_(?:flutuante_)?cidade_([a-z_]+?)(_fim)?$/.exec(k) || /^whatsapp_flutuante_([a-z_]+)$/.exec(k);
         if (m) return 'Página ' + m[1].replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + (m[2] ? ' (fim)' : '');
         return k;
