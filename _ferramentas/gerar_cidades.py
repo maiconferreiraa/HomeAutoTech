@@ -66,7 +66,7 @@ CIDADES = [
         "faq": [
             ("Vocês atendem Pedro Leopoldo e a zona rural?", "Sim. Atendemos a cidade e também sítios e chácaras da região. Mande a localização no WhatsApp para combinarmos a visita."),
             ("Dá para ver as câmeras do sítio pelo celular?", "Dá. Se o local tiver internet (fibra, rádio ou 4G), as câmeras ficam no aplicativo e avisam você quando detectam movimento."),
-            ("Preciso trocar tudo o que já tenho?", "Não. Aproveitamos câmeras, aparelhos e interruptores que já funcionam e integramos tudo em um só aplicativo."),
+            ("Preciso trocar tudo o que já tenho?", "Não. Aproveitamos câmeras e aparelhos que já funcionam e integramos tudo em um só aplicativo. Os interruptores normalmente viram interruptores touch inteligentes, instalados no mesmo lugar."),
         ],
     },
     {
@@ -79,7 +79,7 @@ CIDADES = [
         "sub": "Casa nova, apartamento ou casa pronta: deixamos tudo inteligente sem quebra-quebra, com um aplicativo só.",
         "intro": [
             "Vespasiano cresce rápido, com muitos condomínios e apartamentos novos. Para quem está mudando, é o melhor momento de automatizar: dá para planejar a casa inteira de uma vez, antes de os móveis chegarem.",
-            "Quem já mora no imóvel também pode automatizar sem obra. Usamos módulos que vão atrás do interruptor que você já tem, fechadura digital no lugar da comum e Wi-Fi em malha para o sinal chegar em todos os cômodos.",
+            "Quem já mora no imóvel também pode automatizar sem obra. Trocamos os interruptores por modelos touch inteligentes no mesmo lugar, sem mexer na parede, e instalamos fechadura digital no lugar da comum e Wi-Fi em malha para o sinal chegar em todos os cômodos.",
         ],
         "destaques": [
             ("building", "Ideal para apartamento", "Automação sem quebrar parede e sem mexer na fachada."),
@@ -137,7 +137,7 @@ CIDADES = [
         "depoimento": ("Melhor serviço, qualidade, pontualidade, tudo de bom! Obrigada pelo ótimo serviço, Home Automation.", "Patrícia Pires", "Avaliação no Google"),
         "faq": [
             ("Vocês atendem São José da Lapa?", "Sim. São José da Lapa faz parte da nossa área de atendimento, entre Lagoa Santa e Vespasiano. Mande seu bairro no WhatsApp e agendamos a visita."),
-            ("Dá para automatizar sem quebrar parede?", "Na maioria das casas, sim. Usamos módulos atrás dos interruptores que você já tem e câmeras e sensores sem fio."),
+            ("Dá para automatizar sem quebrar parede?", "Na maioria das casas, sim. Os interruptores touch inteligentes entram no lugar dos atuais, e câmeras e sensores podem ser sem fio."),
             ("Funciona se a internet cair?", "As automações da casa continuam funcionando sem internet. Só o acesso de fora de casa espera a conexão voltar."),
         ],
     },
@@ -185,7 +185,7 @@ CIDADES = [
         "depoimento": ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google"),
         "faq": [
             ("Vocês atendem todos os bairros de BH?", "Atendemos Belo Horizonte mediante agendamento. Mande seu bairro no WhatsApp e confirmamos a data da visita técnica."),
-            ("Dá para automatizar apartamento sem obra?", "Na maioria dos casos, sim. Usamos módulos atrás dos interruptores, controles infravermelho para ar e TV e motores para cortinas que já existem."),
+            ("Dá para automatizar apartamento sem obra?", "Na maioria dos casos, sim. Os interruptores touch inteligentes entram no lugar dos atuais, o ar e a TV são controlados por infravermelho e as cortinas que já existem ganham motor."),
             ("Funciona com Alexa e Google?", "Sim. Integramos Alexa e Google Assistente para você controlar luzes, cenas, ar e cortinas pela voz."),
         ],
     },
@@ -206,7 +206,7 @@ SERVICOS = [
         "h2": "Luz que se ajusta à sua rotina",
         "intro": [
             "Com a iluminação automatizada você cria cenas como \"Jantar\", \"Filme\" e \"Boa noite\": um comando e a casa inteira muda, com cada luz na intensidade certa.",
-            "Na maioria das casas não precisa quebrar parede. Os módulos vão atrás dos interruptores que você já tem, e eles continuam funcionando normalmente.",
+            "Na maioria das casas não precisa quebrar parede. Os interruptores comuns dão lugar a interruptores touch inteligentes, instalados nas mesmas caixinhas.",
         ],
         "destaques": [
             ("sliders", "Cenas e dimerização", "Intensidade e cor de cada luz ajustadas para o momento."),
@@ -215,7 +215,7 @@ SERVICOS = [
         ],
         "depoimento": ("Atendimento ao cliente excelente. Serviço impecável.", "Lourdes Barbosa", "Avaliação no Google"),
         "faq": [
-            ("Preciso trocar os interruptores?", "Na maioria dos casos, não. Instalamos módulos atrás dos interruptores atuais, que continuam funcionando."),
+            ("Preciso trocar os interruptores?", "Sim. Trabalhamos com interruptores touch inteligentes, instalados nas mesmas caixinhas dos atuais, sem quebrar parede. Em alguns casos, colocamos um módulo atrás do interruptor touch."),
             ("Funciona se a internet cair?", "Sim. As cenas e os interruptores funcionam na rede da casa. Só o controle de fora de casa espera a internet voltar."),
             ("Dá para começar por um cômodo só?", "Dá. Muita gente começa pela sala ou pela área externa e expande depois, usando o mesmo aplicativo."),
         ],
