@@ -525,6 +525,9 @@
         var casaItens = sim.querySelectorAll('[data-casa]'), casaTxt = document.getElementById('simCasaTxt');
         function acender(itens) {
             casaItens.forEach(function (g) { g.classList.toggle('on', itens.indexOf(g.getAttribute('data-casa')) >= 0); });
+            var caixa = casaTxt.parentNode;
+            caixa.classList.toggle('viva', itens.length > 0);
+            caixa.classList.toggle('clara', itens.indexOf('Iluminação') >= 0);
             casaTxt.textContent = !itens.length ? 'Marque um item e veja a casa ganhar vida.'
                 : itens.length === casaItens.length ? 'Casa completa: tudo ligado!'
                 : itens.length + (itens.length > 1 ? ' soluções ligadas na sua casa.' : ' solução ligada na sua casa.');
