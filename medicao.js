@@ -21,7 +21,9 @@
 
     function carregar(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
 
+    var ligado = false;
     function ligar() {
+        if (ligado) return; ligado = true;
         if (IDS.ga4) {
             window.dataLayer = window.dataLayer || [];
             window.gtag = function () { window.dataLayer.push(arguments); };
@@ -43,13 +45,27 @@
         }
         // formulário enviado: a página de obrigado conta como lead
         if (/obrigado(\.html)?$/.test(location.pathname)) {
-            if (window.gtag) window.gtag('event', 'generate_lead', { origem: 'formulario' });
-            if (window.fbq) window.fbq('track', 'Lead');
+            // só 1x por carregamento vindo do formulário: recarregar a página não conta outro lead
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (!nav || nav.type === 'navigate') {
+                if (window.gtag) window.gtag('event', 'generate_lead', { origem: 'formulario' });
+                if (window.fbq) window.fbq('track', 'Lead');
+            }
         }
     }
 
     function lerEscolha() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
     function salvar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+
+    function apagarCookies() {
+        var partes = location.hostname.split('.'), dominios = [''];
+        for (var i = 0; i < partes.length - 1; i++) dominios.push('; domain=.' + partes.slice(i).join('.'));
+        document.cookie.split(';').forEach(function (c) {
+            var nome = c.split('=')[0].trim();
+            if (!/^(_ga|_gid|_gat|_clck|_clsk|_fbp|_fbc)/.test(nome)) return;
+            dominios.forEach(function (d) { document.cookie = nome + '=; Max-Age=0; path=/' + d; });
+        });
+    }
 
     var aviso = null;
     function mostrarAviso() {
@@ -68,6 +84,7 @@
             salvar(v);
             aviso.remove(); aviso = null;
             if (v === 'sim') ligar();
+            else { apagarCookies(); if (ligado) location.reload(); }   // já estava medindo: recarrega sem as ferramentas
         });
         document.body.appendChild(aviso);
     }

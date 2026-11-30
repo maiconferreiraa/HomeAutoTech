@@ -93,5 +93,6 @@ module.exports = async (req, res) => {
     if (!autorizado(req)) return responder(res, 401, { erro: 'senha' });
     const dias = DIAS_OK.includes(Number(req.query.dias)) ? Number(req.query.dias) : 28;
     const [a, s] = await Promise.all([seguro(analytics(dias)), seguro(searchConsole(dias))]);
-    responder(res, 200, { dias, geradoEm: new Date().toISOString(), analytics: a, searchConsole: s }, 3600);
+    responder(res, 200, { dias, geradoEm: new Date().toISOString(), analytics: a, searchConsole: s },
+        a.ok && s.ok ? 3600 : 0); // erro temporário não fica 1 h no cache;
 };

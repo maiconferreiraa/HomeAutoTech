@@ -24,15 +24,9 @@
             navigation: { nextEl: '.portfolio-swiper .swiper-button-next', prevEl: '.portfolio-swiper .swiper-button-prev' },
             breakpoints: { 768: { slidesPerView: 2, spaceBetween: 20 }, 1200: { slidesPerView: 3, spaceBetween: 28 } },
             on: {
-                slideChangeTransitionStart: function () {
-                    this.slides.forEach(function (s) { var v = s.querySelector('video'); if (v) v.pause(); });
-                },
+                // o loop do Swiper move os slides no DOM e isso pausa o vídeo: retoma os que estão na tela
                 slideChangeTransitionEnd: function () {
-                    var sw = this, v = this.slides[this.activeIndex].querySelector('video');
-                    if (!v) { if (sw.autoplay) sw.autoplay.start(); return; }
-                    if (sw.autoplay) sw.autoplay.stop();
-                    v.currentTime = 0; v.play().catch(function () {});
-                    v.onended = function () { sw.slideNext(); if (sw.autoplay) sw.autoplay.start(); };
+                    this.slides.forEach(function (s) { var v = s.querySelector('video'); if (v && v.naTela) v.play().catch(function () {}); });
                 }
             }
         });
@@ -225,7 +219,8 @@
             if (document.hidden) audio.suspend(); else audio.resume();
         });
 
-        var portaoTimer, hero = document.querySelector('.hero');
+        var portaoTimer, cenaTimers = [], hero = document.querySelector('.hero');
+        function pararCena() { cenaTimers.forEach(clearTimeout); cenaTimers = []; }   // a última ação do visitante vence
         function aplicar(btn, on) {
             var k = btn.getAttribute('data-disp');
             if (k === 'som') {
@@ -238,26 +233,26 @@
             if (hero && k === 'cortina') hero.classList.toggle('cortina-fechada', !on);
             btn.classList.toggle('on', !!on);
             btn.querySelector('.estado').textContent = estados[k][on ? 1 : 0];
+            if (k === 'portao') clearTimeout(portaoTimer);
             if (k === 'portao' && on) {
-                clearTimeout(portaoTimer);
                 portaoTimer = setTimeout(function () { btn.querySelector('.estado').textContent = 'Aberto'; }, 1400);
             }
         }
         painel.querySelectorAll('.disp').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                desbloquearAudio();
+                desbloquearAudio(); pararCena();
                 aplicar(btn, !btn.classList.contains('on'));
                 painel.querySelectorAll('.cena').forEach(function (c) { c.classList.remove('ativa'); });
             });
         });
         painel.querySelectorAll('.cena').forEach(function (c) {
             c.addEventListener('click', function () {
-                desbloquearAudio();
+                desbloquearAudio(); pararCena();
                 var cena = cenas[c.getAttribute('data-cena')];
                 painel.querySelectorAll('.cena').forEach(function (x) { x.classList.toggle('ativa', x === c); });
                 painel.setAttribute('data-cena', c.getAttribute('data-cena'));
                 painel.querySelectorAll('.disp').forEach(function (btn, i) {
-                    setTimeout(function () { aplicar(btn, cena[btn.getAttribute('data-disp')]); }, reduz ? 0 : i * 90);
+                    cenaTimers.push(setTimeout(function () { aplicar(btn, cena[btn.getAttribute('data-disp')]); }, reduz ? 0 : i * 90));
                 });
             });
         });
@@ -274,7 +269,7 @@
         }
         if (!SR || !vozBtn || !onda) { painel.classList.add('sem-voz'); }
         else {
-            var fala = onda.querySelector('.voz-fala'), rec = null, ouvindo = false, sumir;
+            var fala = onda.querySelector('.voz-fala'), rec = null, ouvindo = false, sumir, vez = 0;
             function mostrar(titulo, texto, estado) {
                 clearTimeout(sumir);
                 onda.className = 'ativo' + (estado ? ' ' + estado : '') + (ouvindo ? ' ouve' : '');
@@ -288,7 +283,8 @@
             }
             function responder(frase, fim) {
                 mostrar('', frase, 'falando');
-                var acabou = function () { esconder(600); if (fim) fim(); };
+                var minha = ++vez, feito = false;
+                var acabou = function () { if (feito || minha !== vez) return; feito = true; esconder(600); if (fim) fim(); };
                 if (!window.speechSynthesis) { setTimeout(acabou, 1400); return; }
                 var u = new SpeechSynthesisUtterance(frase);
                 u.lang = 'pt-BR'; u.rate = 1.02; u.pitch = 1.05;
@@ -325,6 +321,7 @@
             }
             function executar(cmd) {
                 if (cmd.cena) { var c = painel.querySelector('.cena[data-cena="' + cmd.cena + '"]'); if (c) c.click(); return; }
+                pararCena();
                 painel.querySelectorAll('.cena').forEach(function (c) { c.classList.remove('ativa'); });
                 cmd.alvo.forEach(function (k) {
                     var b = painel.querySelector('.disp[data-disp="' + k + '"]');
@@ -369,15 +366,16 @@
                 desbloquearAudio();
                 if (window.speechSynthesis) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance('')); }  // libera a fala (iPhone)
                 if (ouvindo && rec) { rec.abort(); parar(); esconder(); return; }
-                rec = new SR();
+                var eu = rec = new SR(); vez++;        // eventos atrasados da escuta anterior são ignorados
                 rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 3;
                 var entendeu = false;
                 var vigia = setTimeout(function () {   // sem resposta do microfone: quase sempre é a permissão pendente
                     if (ouvindo) mostrar('Microfone', 'Clique em “Permitir” no aviso do navegador (perto do endereço do site) e fale de novo.');
                 }, 6000);
-                rec.onstart = function () { clearTimeout(vigia); ouvindo = true; vozBtn.classList.add('ouvindo'); mostrar('Ouvindo…', 'Ex.: "apaga a luz" ou "modo cinema"'); };
+                rec.onstart = function () { if (rec !== eu) return; clearTimeout(vigia); ouvindo = true; vozBtn.classList.add('ouvindo'); mostrar('Ouvindo…', 'Ex.: "apaga a luz" ou "modo cinema"'); };
                 rec.onspeechstart = function () { if (!medidor) alvoNivel = .7; };
                 rec.onresult = function (e) {
+                    if (rec !== eu) return;
                     var r = e.results[e.results.length - 1];
                     if (!medidor) alvoNivel = .55 + Math.random() * .45;
                     mostrar('Ouvindo…', '“' + r[0].transcript + '”', 'pensando');
@@ -389,21 +387,22 @@
                     else responder('Desculpe, não entendi. Tente "apaga a luz" ou "fecha a cortina".');
                 };
                 rec.onerror = function (e) {
-                    clearTimeout(vigia); parar(); entendeu = true;
+                    clearTimeout(vigia); if (rec !== eu) return;
+                    parar(); entendeu = true;
                     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { mostrar('Microfone bloqueado', 'Clique no cadeado 🔒 ao lado do endereço do site, permita o Microfone e recarregue a página.'); esconder(7000); }
                     else if (e.error === 'audio-capture') { mostrar('Microfone', 'Não encontrei um microfone neste aparelho.'); esconder(4000); }
                     else if (e.error === 'network') { mostrar('', 'O reconhecimento de voz precisa de internet. Confira a conexão e tente de novo.'); esconder(4000); }
                     else if (e.error === 'no-speech') { mostrar('', 'Não ouvi nada. Toque e fale de novo.'); esconder(2500); }
                     else if (e.error !== 'aborted') { mostrar('', 'Não consegui ouvir agora. Tente de novo.'); esconder(2500); }
                 };
-                rec.onend = function () { clearTimeout(vigia); parar(); if (!entendeu) esconder(300); };
+                rec.onend = function () { clearTimeout(vigia); if (rec !== eu) return; parar(); if (!entendeu) esconder(300); };
                 ouvindo = true; vozBtn.classList.add('ouvindo');
                 mostrar('Ouvindo…', 'Fale um comando (se o navegador pedir, permita o microfone)');   // resposta imediata ao toque
                 ligarMedidor();
                 try { rec.start(); } catch (err) { clearTimeout(vigia); parar(); esconder(); }
                 // microfone já bloqueado neste site: avisa na hora como liberar
                 if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'microphone' }).then(function (pm) {
-                    if (pm.state === 'denied' && ouvindo) { clearTimeout(vigia); rec.abort(); parar(); mostrar('Microfone bloqueado', 'Clique no cadeado 🔒 ao lado do endereço do site, permita o Microfone e recarregue a página.'); esconder(7000); }
+                    if (pm.state === 'denied' && ouvindo && rec === eu) { clearTimeout(vigia); rec.abort(); parar(); mostrar('Microfone bloqueado', 'Clique no cadeado 🔒 ao lado do endereço do site, permita o Microfone e recarregue a página.'); esconder(7000); }
                 }).catch(function () {});
             });
             if (window.speechSynthesis) speechSynthesis.getVoices();   // carrega a lista de vozes
@@ -453,6 +452,7 @@
         var iov = new IntersectionObserver(function (entradas) {
             entradas.forEach(function (e) {
                 var v = e.target;
+                v.naTela = e.isIntersecting;
                 if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); }
             });
         }, { rootMargin: '200px 0px', threshold: 0.2 });
