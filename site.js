@@ -457,6 +457,14 @@
             });
         }, { rootMargin: '200px 0px', threshold: 0.2 });
         videos.forEach(function (v) { iov.observe(v); });
+        // capa (poster) só carrega quando a seção chega perto da tela
+        var iop = new IntersectionObserver(function (entradas) {
+            if (!entradas.some(function (e) { return e.isIntersecting; })) return;
+            videos.forEach(function (v) { if (v.dataset.poster) v.poster = v.dataset.poster; });
+            iop.disconnect();
+        }, { rootMargin: '600px 0px' });
+        var secao = document.getElementById('portfolio');
+        if (secao) iop.observe(secao);
     } else {
         videos.forEach(function (v) { v.preload = 'metadata'; v.play().catch(function () {}); });
     }
