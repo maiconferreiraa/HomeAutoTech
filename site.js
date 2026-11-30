@@ -448,7 +448,7 @@
 
     // ---------- Vídeos dos projetos: só baixam/tocam quando aparecem na tela ----------
     // (antes tocavam sozinhos desde o início e disputavam com a abertura → travadinha)
-    var videos = document.querySelectorAll('.portfolio-swiper video');
+    var videos = document.querySelectorAll('.portfolio-swiper video, .maleta-video video');
     if ('IntersectionObserver' in window) {
         var iov = new IntersectionObserver(function (entradas) {
             entradas.forEach(function (e) {
@@ -463,8 +463,10 @@
             videos.forEach(function (v) { if (v.dataset.poster) v.poster = v.dataset.poster; });
             iop.disconnect();
         }, { rootMargin: '600px 0px' });
-        var secao = document.getElementById('portfolio');
-        if (secao) iop.observe(secao);
+        ['produtos', 'portfolio'].forEach(function (id) {
+            var secao = document.getElementById(id);
+            if (secao) iop.observe(secao);
+        });
     } else {
         videos.forEach(function (v) { v.preload = 'metadata'; v.play().catch(function () {}); });
     }

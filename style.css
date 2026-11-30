@@ -719,3 +719,10 @@ section { padding: 96px 0; position: relative; }
 .servico-card .saiba-mais i { transition: transform .2s; }
 .servico-card:hover .saiba-mais i { transform: translateX(4px); }
 .footer-cidades + .footer-cidades { margin-top: 0; padding-top: 6px; border-top: 0; }
+
+/* Maleta de demonstração (seção de equipamentos) */
+.maleta { display: grid; grid-template-columns: 300px minmax(0, 440px); gap: 56px; align-items: center; justify-content: center; margin-top: 72px; }
+.maleta-video { aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.08); }
+.maleta-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.maleta p { color: var(--suave); margin-bottom: 22px; }
+@media (max-width: 767px) { .maleta { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; text-align: center; } .maleta-video { width: min(260px, 100%); margin: 0 auto; } }
