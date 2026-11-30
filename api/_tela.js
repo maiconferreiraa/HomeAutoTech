@@ -324,6 +324,10 @@ tr:hover td { background: rgba(255,255,255,.02); }
                 (a.dados.botoes ? listaBarras(a.dados.botoes, nomeBotao)
                     : '<div class="aviso">Falta registrar a dimensão <code>origem</code> no GA4 (Administrador → Definições personalizadas). Detalhe: ' + esc(a.dados.botoesErro) + '</div>') + '</div>';
             h += '<div class="c s6"><h2>Páginas mais vistas</h2><p class="nota">Visualizações</p>' + listaBarras(a.dados.paginas, caminhoBonito) + '</div>';
+            var ETAPAS = { sim_inicio: 'Começou', sim_imovel: 'Escolheu o imóvel', sim_itens: 'Marcou itens', sim_ambientes: 'Escolheu o tamanho', sim_enviar: 'Clicou em enviar' };
+            h += '<div class="c s12"><h2>Simulador: até onde vão</h2><p class="nota">A maior queda entre as barras mostra onde desistem. Conta desde 30/11/2026, só quem aceitou os cookies. O imóvel e o tamanho podem ser pulados.</p>' +
+                (a.dados.simulador ? (a.dados.simulador.some(function (x) { return x.valor; }) ? listaBarras(a.dados.simulador, function (n) { return ETAPAS[n] || n; }) : '<p class="nota">Ainda sem dados.</p>')
+                    : '<div class="aviso">Não consegui ler as etapas agora.</div>') + '</div>';
         }
 
         // ----- search console -----

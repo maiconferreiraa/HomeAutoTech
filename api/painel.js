@@ -43,6 +43,13 @@ async function analytics(dias) {
         dimensionFilter: evento('contato'), orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 15
     }));
 
+    // etapas do simulador: cada evento sai no máximo 1x por carregamento da página
+    const ETAPAS = ['sim_inicio', 'sim_imovel', 'sim_itens', 'sim_ambientes', 'sim_enviar'];
+    const sim = await seguro(ga(prop, {
+        dateRanges: [atual], dimensions: [{ name: 'eventName' }], metrics: [{ name: 'eventCount' }],
+        dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: ETAPAS } } }
+    }));
+
     // totais: com 2 períodos o GA devolve uma linha por período (dimensão dateRange)
     const t = { atual: { usuarios: 0, sessoes: 0 }, anterior: { usuarios: 0, sessoes: 0 } };
     linhas(totais).forEach((l, i) => {
@@ -64,6 +71,10 @@ async function analytics(dias) {
         botoes: porBotao.ok
             ? linhas(porBotao.dados).map(l => ({ nome: l.dimensionValues[0].value, valor: num(l.metricValues[0]) }))
             : null,
+        simulador: sim.ok ? ETAPAS.map(nome => {
+            const l = linhas(sim.dados).find(x => x.dimensionValues[0].value === nome);
+            return { nome, valor: l ? num(l.metricValues[0]) : 0 };
+        }) : null,
         botoesErro: porBotao.ok ? null : porBotao.erro
     };
 }

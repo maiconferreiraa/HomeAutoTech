@@ -728,3 +728,26 @@ section { padding: 96px 0; position: relative; }
 .maleta-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .maleta p { color: var(--suave); margin-bottom: 22px; }
 @media (max-width: 767px) { .maleta { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; text-align: center; } .maleta-video { width: min(260px, 100%); margin: 0 auto; } }
+
+/* ---------- Simulador: casa que acende e "um dia na sua casa" (2026-11-30) ---------- */
+.sim-casa { position: sticky; top: 84px; z-index: 5; margin-bottom: 14px; padding: 8px 12px; border-radius: 16px; border: 1px solid var(--borda); background: linear-gradient(180deg, #0a1428, #070d1a); }
+.sim-casa svg { display: block; width: 100%; height: 210px; }
+.sim-casa p { margin: 2px 0 0; text-align: center; font-size: .85rem; color: var(--suave); }
+.sc-base path, .sc-base rect { fill: none; stroke: rgba(147,164,184,.55); stroke-width: 2; stroke-linejoin: round; }
+.sc-item { opacity: .1; transition: opacity .5s ease; }
+.sc-item.on { opacity: 1; }
+.sc-l { fill: none; stroke: var(--ciano); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sc-f { fill: var(--ciano); } .sc-verde { fill: #3ee58a; }
+.sc-luz { fill: #ffd27a; opacity: .8; } .sc-pano { fill: #5b7fd6; } .sc-cone { fill: rgba(34,211,238,.18); } .sc-tv { fill: #6d8bff; } .sc-agua { fill: rgba(34,160,238,.45); }
+.sc-item:not(.on) :is(.sc-luz,.sc-pano,.sc-cone,.sc-tv,.sc-agua) { fill: none; }
+.on .sc-pulso, .on .sc-nota, .on .sc-vento { animation: scPulso 1.8s ease-in-out infinite; }
+.on .sc-fluxo { stroke-dasharray: 5 5; animation: scFluxo 1.2s linear infinite; }
+@keyframes scPulso { 50% { opacity: .25; } }
+@keyframes scFluxo { to { stroke-dashoffset: -10; } }
+.sim-bloco h3 > i { color: var(--ciano); }
+.sim-dia { list-style: none; margin: 0 0 12px; padding: 0; }
+.sim-dia li { display: grid; grid-template-columns: 62px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(233,241,248,.08); }
+.sim-dia b { color: var(--ciano); }
+@media (max-width: 576px) { .sim-casa { top: 70px; padding: 4px 8px; } .sim-casa svg { height: 132px; } .sim-casa p { font-size: .78rem; } }
+@media (max-height: 560px) { .sim-casa { position: static; } }
+@media (prefers-reduced-motion: reduce) { .sc-item { transition: none; } .sc-item * { animation: none !important; } }

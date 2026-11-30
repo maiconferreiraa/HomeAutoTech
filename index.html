@@ -590,6 +590,26 @@
                         </div>
                         <div class="sim-bloco">
                             <h3><span>2</span> O que você quer automatizar?</h3>
+                            <div class="sim-casa" id="simCasa">
+                                <svg viewBox="0 0 520 230" role="img" aria-label="Casa que se acende conforme os itens marcados">
+                                    <g class="sc-base"><path d="M10,206 H510"/><path d="M150,206 V104 H350 V206"/><path d="M134,108 L250,36 L366,108"/><path d="M350,206 V138 H440 V206 M344,138 H448"/><rect x="168" y="118" width="62" height="42" rx="3"/><rect x="276" y="118" width="56" height="34" rx="3"/><rect x="238" y="152" width="30" height="54" rx="2"/><rect x="362" y="154" width="66" height="52"/></g>
+                                    <g class="sc-item" data-casa="Iluminação"><rect class="sc-luz" x="170" y="120" width="58" height="38"/><rect class="sc-luz" x="278" y="120" width="52" height="30"/><path class="sc-l" d="M199,118 V126 M193,132 a6,6 0 0 1 12,0 z"/></g>
+                                    <g class="sc-item" data-casa="Cortinas e persianas"><rect class="sc-pano" x="170" y="120" width="13" height="38"/><rect class="sc-pano" x="215" y="120" width="13" height="38"/></g>
+                                    <g class="sc-item" data-casa="Portão e garagem"><path class="sc-l" d="M362,160 H428 M362,166 H428"/><path class="sc-l" d="M372,198 l5,-14 h36 l5,14 v4 h-46 z M380,202 v4 M410,202 v4"/></g>
+                                    <g class="sc-item" data-casa="Câmeras de segurança"><path class="sc-cone" d="M146,112 L60,206 L132,206 Z"/><rect class="sc-f" x="138" y="104" width="16" height="9" rx="2"/></g>
+                                    <g class="sc-item" data-casa="Fechadura digital"><rect class="sc-f sc-verde" x="259" y="174" width="6" height="14" rx="2"/></g>
+                                    <g class="sc-item" data-casa="Ar-condicionado"><rect class="sc-f" x="290" y="122" width="30" height="8" rx="2"/><path class="sc-l sc-vento" d="M296,134 q3,4 0,8 M305,134 q3,4 0,8 M314,134 q3,4 0,8"/></g>
+                                    <g class="sc-item" data-casa="Som ambiente"><path class="sc-l sc-nota" d="M158,196 v-14 l9,-3 v14"/><circle class="sc-f sc-nota" cx="155" cy="196" r="3"/><circle class="sc-f sc-nota" cx="164" cy="193" r="3"/></g>
+                                    <g class="sc-item" data-casa="Home Cinema"><rect class="sc-tv" x="182" y="170" width="40" height="22" rx="2"/><path class="sc-l" d="M196,196 h12"/></g>
+                                    <g class="sc-item" data-casa="Assistente de voz (Alexa)"><circle class="sc-l" cx="304" cy="184" r="7"/><circle class="sc-l sc-pulso" cx="304" cy="184" r="13"/></g>
+                                    <g class="sc-item" data-casa="Wi-Fi estruturado"><path class="sc-l" d="M232,24 a26,26 0 0 1 36,0 M239,31 a16,16 0 0 1 22,0"/><circle class="sc-f" cx="250" cy="37" r="2.5"/></g>
+                                    <g class="sc-item" data-casa="Piscina"><path class="sc-agua" d="M30,212 h92 q6,0 4,6 l-2,6 h-98 l-2,-6 q-1,-6 6,-6 z"/><path class="sc-l" d="M44,218 q6,-4 12,0 t12,0 t12,0 t12,0"/></g>
+                                    <g class="sc-item" data-casa="Portaria pelo celular (Sentinel)"><rect class="sc-l" x="464" y="166" width="20" height="34" rx="4"/><path class="sc-l" d="M458,176 q-6,7 0,14 M452,172 q-10,11 0,22"/></g>
+                                    <g class="sc-item" data-casa="Home Assistant (central que integra tudo)"><circle class="sc-f" cx="250" cy="86" r="8"/><path class="sc-l sc-fluxo" d="M250,94 V152 M242,88 L199,116 M258,88 L304,116"/></g>
+                                    <g class="sc-item" data-casa="Central de Operações (monitoramento)"><rect class="sc-l" x="404" y="52" width="76" height="46" rx="4"/><path class="sc-l sc-fluxo" d="M412,76 h14 l6,-12 l9,22 l6,-10 h24"/><path class="sc-l" d="M436,106 h12"/></g>
+                                </svg>
+                                <p id="simCasaTxt">Marque um item e veja a casa ganhar vida.</p>
+                            </div>
                             <div class="sim-opcoes sim-grade" data-grupo="itens">
                                 <button type="button" class="sim-op" data-valor="Iluminação" data-dica="Acenda, apague e regule as luzes pelo celular, por voz ou por horário. Crie cenas como “Cinema” e “Jantar” com um toque."><i class="bi bi-lightbulb"></i>Iluminação</button>
                                 <button type="button" class="sim-op" data-valor="Cortinas e persianas" data-dica="Cortinas e persianas motorizadas que abrem com o sol e fecham à noite, sozinhas ou pelo app."><i class="bi bi-window-split"></i>Cortinas e persianas</button>
@@ -607,6 +627,11 @@
                                 <button type="button" class="sim-op" data-valor="Central de Operações (monitoramento)" data-dica="Nossa equipe acompanha câmeras, gravação e equipamentos da sua casa e age o quanto antes quando algo sai do normal."><i class="bi bi-display"></i>Central de Operações</button>
                             </div>
                             <p class="sim-dica" id="simDica" aria-live="polite"><i class="bi bi-info-circle"></i> <span>Passe o mouse ou toque num item para ver o que ele faz.</span></p>
+                        </div>
+                        <div class="sim-bloco" id="simHistoria" hidden>
+                            <h3><i class="bi bi-stars"></i> Um dia na sua casa</h3>
+                            <ol class="sim-dia"></ol>
+                            <p class="sim-nota text-start mb-0">Exemplo ilustrativo. O projeto final depende da visita técnica.</p>
                         </div>
                         <div class="sim-bloco">
                             <h3><span>3</span> Quantos ambientes?</h3>

@@ -521,8 +521,53 @@
         }
         function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
+        // ---------- A casa que acende (2026-11-30) ----------
+        var casaItens = sim.querySelectorAll('[data-casa]'), casaTxt = document.getElementById('simCasaTxt');
+        function acender(itens) {
+            casaItens.forEach(function (g) { g.classList.toggle('on', itens.indexOf(g.getAttribute('data-casa')) >= 0); });
+            casaTxt.textContent = !itens.length ? 'Marque um item e veja a casa ganhar vida.'
+                : itens.length === casaItens.length ? 'Casa completa: tudo ligado!'
+                : itens.length + (itens.length > 1 ? ' soluções ligadas na sua casa.' : ' solução ligada na sua casa.');
+        }
+
+        // ---------- Um dia na sua casa: só cenas do que foi marcado ----------
+        var hist = document.getElementById('simHistoria'), dia = hist.querySelector('.sim-dia');
+        function contarDia(itens) {
+            function t(p) { return itens.some(function (i) { return i.indexOf(p) === 0; }); }
+            var luz = t('Ilumin'), cort = t('Cortinas'), som = t('Som'), ar = t('Ar-'), voz = t('Assistente'), cine = t('Home Cinema');
+            function juntar(l) { l = l.filter(Boolean); return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0] || ''; }
+            function cena(hora, partes) { var x = juntar(partes); return x && [hora, x.charAt(0).toUpperCase() + x.slice(1) + '.']; }
+            var cenas = [
+                cena('6h30', [cort && 'as cortinas se abrem com o sol', som && 'uma música baixinha começa a tocar']),
+                cena('8h', [t('Fechadura') && 'você sai e tranca a porta pelo celular', luz && 'as luzes que ficaram acesas se apagam']),
+                cena('10h', [t('Câmeras') && 'você vê sua casa ao vivo, de onde estiver', t('Central') && 'a nossa equipe acompanha o funcionamento dos equipamentos']),
+                cena('13h', [t('Portaria') && 'um morador autorizado abre o portão do condomínio pelo celular, e fica tudo registrado']),
+                cena('15h', [t('Piscina') && 'a bomba da piscina liga sozinha, no horário programado']),
+                cena('17h30', [ar && 'o ar liga antes de você chegar']),
+                cena('18h', [t('Portão') && 'o portão abre pelo celular', luz && 'a entrada se ilumina para te receber']),
+                cena('19h', [t('Wi-Fi') && 'todo mundo conectado, com sinal forte em cada cômodo', voz && 'você controla a casa só falando']),
+                cena('20h30', [cine && 'sessão de cinema em casa', cine && luz && 'a luz baixa', cine && cort && 'as cortinas se fecham']),
+                cena('22h30', [t('Home Assistant') && 'um toque em “Dormir” e tudo conversa num só app', luz && 'as luzes se apagam', cort && !cine && 'as cortinas se fecham'])
+            ].filter(Boolean);
+            hist.hidden = !cenas.length;
+            dia.innerHTML = cenas.map(function (c) { return '<li><b>' + c[0] + '</b><span>' + esc(c[1]) + '</span></li>'; }).join('');
+        }
+
+        // ---------- Medição por etapa (só com cookies aceitos; nunca envia o que foi respondido) ----------
+        var medidas = {};
+        function medir(etapa) {
+            if (medidas[etapa] || !window.gtag) return;
+            medidas[etapa] = true;
+            try { window.gtag('event', 'sim_' + etapa); } catch (e) {}
+        }
+
         function atualizar() {
             var imovel = marcados('imovel')[0], itens = marcados('itens'), amb = marcados('ambientes')[0], prazo = prazoEl.value.trim();
+            acender(itens); contarDia(itens);
+            if (imovel || itens.length || amb) medir('inicio');
+            if (imovel) medir('imovel');
+            if (itens.length) medir('itens');
+            if (amb) medir('ambientes');
             var html = '';
             if (imovel) html += '<li><b>Imóvel</b> ' + esc(imovel) + '</li>';
             itens.forEach(function (i) { html += '<li><i class="bi bi-check2"></i> ' + esc(i) + '</li>'; });
@@ -583,7 +628,7 @@
                 e.preventDefault(); e.stopImmediatePropagation();
                 var g = sim.querySelector('[data-grupo="itens"]');
                 g.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
+            } else medir('enviar');
         }, true);
         atualizar();
     })();
