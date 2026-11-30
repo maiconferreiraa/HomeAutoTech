@@ -42,19 +42,14 @@
     // ---------- Painel "app" do topo: o visitante testa a casa ----------
     var painel = document.querySelector('.painel-app');
     if (painel) {
-        var estados = {
-            luz:     ['Desligadas', 'Ligadas · 80%'],
-            portao:  ['Fechado', 'Abrindo…'],
-            camera:  ['Pausadas', '4 gravando'],
-            clima:   ['Desligado', '23 °C'],
-            cortina: ['Fechadas', 'Abertas'],
-            som:     ['Pausado', 'Tocando']
-        };
         var cenas = {
-            chegar: { luz: 1, portao: 1, camera: 1, clima: 1, cortina: 1, som: 1 },
-            cinema: { luz: 0, portao: 0, camera: 1, clima: 1, cortina: 0, som: 1 },
-            dormir: { luz: 0, portao: 0, camera: 1, clima: 1, cortina: 0, som: 0 }
+            chegar:  { luz: 80, portao: 1, camera: 1, clima: 23, cortina: 100, som: 1 },
+            sair:    { luz: 0, portao: 1, camera: 1, clima: 0, cortina: 0, som: 0 },
+            cinema:  { luz: 10, portao: 0, camera: 1, clima: 22, cortina: 0, som: 0 },
+            dormir:  { luz: 0, portao: 0, camera: 1, clima: 22, cortina: 0, som: 0 },
+            acordar: { luz: 40, portao: 0, camera: 1, clima: 24, cortina: 100, som: 1 }
         };
+        var valor = { luz: 80, cortina: 100, clima: 23 };       // último ajuste de cada um
         // ---------- Música do "Som ambiente" (gerada no navegador, sem arquivo) ----------
         // "Na Gruta do Rei da Montanha" (Edvard Grieg, Peer Gynt, 1875 — DOMÍNIO PÚBLICO).
         // Arranjo próprio, sintetizado aqui (nenhuma gravação de terceiros): começa baixinho no
@@ -220,41 +215,130 @@
         });
 
         var portaoTimer, cenaTimers = [], hero = document.querySelector('.hero');
+        var aviso = painel.querySelector('.painel-aviso'), cta = document.getElementById('painelCta');
+        var fasePortao = 'Fechado', toques = 0, testados = {};
         function pararCena() { cenaTimers.forEach(clearTimeout); cenaTimers = []; }   // a última ação do visitante vence
-        function aplicar(btn, on) {
+        function botao(k) { return painel.querySelector('.disp[data-disp="' + k + '"]'); }
+        function ligado(k) { return botao(k).classList.contains('on'); }
+        function limitar(n, a, b) { return Math.max(a, Math.min(b, Math.round(n))); }
+        function semCena() { painel.querySelectorAll('.cena').forEach(function (c) { c.classList.remove('ativa'); c.setAttribute('aria-pressed', 'false'); }); }
+        var avisoTimer;
+        function resumo() {            // linha viva do cabeçalho: quantos aparelhos estão ligados
+            clearTimeout(avisoTimer);
+            var n = painel.querySelectorAll('.disp.on').length;
+            aviso.textContent = !n ? 'Tudo desligado' : n + (n > 1 ? ' ligados' : ' ligado');
+        }
+        function mostrarAjuste(k) { painel.querySelectorAll('.aj').forEach(function (a) { a.hidden = a.getAttribute('data-aj') !== k; }); painel.querySelectorAll('.disp').forEach(function (d) { d.classList.toggle('foco', d.getAttribute('data-disp') === k); }); }
+        function contarToque(lista) {
+            lista.forEach(function (k) { testados[k] = true; });
+            if (++toques >= 3 && cta) cta.hidden = false;
+        }
+        function texto(k, on) {
+            if (k === 'luz') return on ? 'Em ' + valor.luz + '%' : 'Desligadas';
+            if (k === 'cortina') return !on ? 'Fechadas' : valor.cortina >= 100 ? 'Abertas' : 'Em ' + valor.cortina + '%';
+            if (k === 'clima') return on ? valor.clima + ' °C' : 'Desligado';
+            if (k === 'camera') return on ? '4 gravando' : 'Pausadas';
+            return on ? 'Tocando' : 'Pausado';
+        }
+        // portão: Abrindo → Aberto → (4 s) → Fechando → Fechado
+        function fase(nome) {
+            fasePortao = nome;
+            var b = botao('portao'), aberto = nome === 'Abrindo…' || nome === 'Aberto';
+            b.classList.toggle('on', aberto); b.setAttribute('aria-pressed', String(aberto));
+            b.querySelector('.estado').textContent = nome;
+            painel.classList.toggle('portao-aberto', aberto);
+            if (!painel.querySelector('.cena.ativa')) resumo();
+        }
+        function moverPortao(on) {
+            var aberto = fasePortao === 'Abrindo…' || fasePortao === 'Aberto';
+            if (on && aberto || !on && !aberto) return;
+            clearTimeout(portaoTimer);
+            if (!on) { fase('Fechando…'); portaoTimer = setTimeout(fase, 1400, 'Fechado'); return; }
+            fase('Abrindo…');
+            portaoTimer = setTimeout(function () {
+                fase('Aberto');
+                portaoTimer = setTimeout(moverPortao, 4000, 0);
+            }, 1400);
+        }
+        // on: 0/1; v (opcional): % da luz e da cortina ou °C do clima
+        function aplicar(btn, on, v) {
             var k = btn.getAttribute('data-disp');
+            if (k === 'portao') { moverPortao(on); return; }
             if (k === 'som') {
-                var estava = btn.classList.contains('on');
-                if (on && !estava) tocarMusica(btn);
+                if (on && !ligado(k)) tocarMusica(btn);
                 else if (!on) pararMusica();
             }
-            // a sala da foto do fundo acompanha o painel
-            if (hero && k === 'luz') hero.classList.toggle('luz-off', !on);
-            if (hero && k === 'cortina') hero.classList.toggle('cortina-fechada', !on);
+            if (v && k in valor) valor[k] = v;
             btn.classList.toggle('on', !!on);
-            btn.querySelector('.estado').textContent = estados[k][on ? 1 : 0];
-            if (k === 'portao') clearTimeout(portaoTimer);
-            if (k === 'portao' && on) {
-                portaoTimer = setTimeout(function () { btn.querySelector('.estado').textContent = 'Aberto'; }, 1400);
+            btn.setAttribute('aria-pressed', String(!!on));
+            btn.querySelector('.estado').textContent = texto(k, on);
+            // controles e a sala da foto do fundo acompanham
+            var aj = painel.querySelector('.aj[data-aj="' + k + '"]');
+            if (k === 'luz' || k === 'cortina') {
+                var n = on ? valor[k] : 0, faixa = aj.querySelector('input');
+                faixa.value = n; faixa.style.setProperty('--p', n + '%');
+                aj.querySelector('output').textContent = n + '%';
+                if (hero) hero.style.setProperty('--' + k, n / 100);
+                if (hero && k === 'luz') hero.classList.toggle('luz-off', !on);
             }
+            if (!painel.querySelector('.cena.ativa')) resumo();
+            if (k === 'camera') { aj.querySelector('.aj-tx').textContent = on ? 'Gravação contínua' : 'Gravação pausada'; aj.classList.toggle('parado', !on); }
+            if (k === 'clima') aj.querySelector('output').textContent = on ? valor.clima + ' °C' : 'Desligado';
         }
         painel.querySelectorAll('.disp').forEach(function (btn) {
+            var k = btn.getAttribute('data-disp');
             btn.addEventListener('click', function () {
-                desbloquearAudio(); pararCena();
-                aplicar(btn, !btn.classList.contains('on'));
-                painel.querySelectorAll('.cena').forEach(function (c) { c.classList.remove('ativa'); });
+                desbloquearAudio(); pararCena(); semCena();
+                aplicar(btn, !ligado(k));
+                mostrarAjuste(k); contarToque([k]);
+            });
+        });
+        ['luz', 'cortina'].forEach(function (k) {
+            var faixa = painel.querySelector('.aj[data-aj="' + k + '"] input'), solta;
+            faixa.style.setProperty('--p', faixa.value + '%');
+            faixa.addEventListener('input', function () {
+                pararCena(); semCena();
+                if (hero) hero.classList.add('arrastando');
+                clearTimeout(solta); solta = setTimeout(function () { if (hero) hero.classList.remove('arrastando'); }, 500);
+                aplicar(botao(k), +faixa.value > 0, +faixa.value);
+            });
+            faixa.addEventListener('change', function () { contarToque([k]); });
+        });
+        painel.querySelectorAll('[data-passo]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                pararCena(); semCena();
+                aplicar(botao('clima'), 1, ligado('clima') ? limitar(valor.clima + Number(b.getAttribute('data-passo')), 16, 30) : valor.clima);
+                contarToque(['clima']);
             });
         });
         painel.querySelectorAll('.cena').forEach(function (c) {
             c.addEventListener('click', function () {
                 desbloquearAudio(); pararCena();
-                var cena = cenas[c.getAttribute('data-cena')];
-                painel.querySelectorAll('.cena').forEach(function (x) { x.classList.toggle('ativa', x === c); });
-                painel.setAttribute('data-cena', c.getAttribute('data-cena'));
-                painel.querySelectorAll('.disp').forEach(function (btn, i) {
-                    cenaTimers.push(setTimeout(function () { aplicar(btn, cena[btn.getAttribute('data-disp')]); }, reduz ? 0 : i * 90));
+                var nome = c.getAttribute('data-cena'), cena = cenas[nome], mudam = [];
+                painel.querySelectorAll('.cena').forEach(function (x) { x.classList.toggle('ativa', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+                painel.setAttribute('data-cena', nome);
+                Object.keys(cena).forEach(function (k) {
+                    if (ligado(k) !== !!cena[k] || (cena[k] && k in valor && valor[k] !== cena[k])) mudam.push(k);
                 });
+                mudam.forEach(function (k, i) {
+                    cenaTimers.push(setTimeout(function () { aplicar(botao(k), cena[k] ? 1 : 0, k in valor ? cena[k] : 0); }, reduz ? 0 : i * 180));
+                });
+                clearTimeout(avisoTimer);
+                aviso.textContent = !mudam.length ? 'Tudo pronto' : mudam.length + (mudam.length > 1 ? ' ajustados' : ' ajustado');
+                avisoTimer = setTimeout(resumo, 3500);
+                if (mudam.indexOf('portao') >= 0) mostrarAjuste('portao');
+                contarToque(mudam);
             });
+        });
+        mostrarAjuste('luz'); resumo();
+        // "Quero isso na minha casa": leva ao simulador com o que foi testado já marcado
+        if (cta) cta.addEventListener('click', function () {
+            var ITEM = { luz: 'Iluminação', portao: 'Portão e garagem', camera: 'Câmeras de segurança', clima: 'Ar-condicionado', cortina: 'Cortinas e persianas', som: 'Som ambiente', voz: 'Assistente de voz (Alexa)' };
+            Object.keys(testados).forEach(function (k) {
+                var b = document.querySelector('#simulador .sim-op[data-valor="' + ITEM[k] + '"]');
+                if (b && !b.classList.contains('ativo')) b.click();
+            });
+            try { if (window.gtag) window.gtag('event', 'painel_para_simulador'); } catch (e) {}
         });
 
         // ---------- Comando de voz: o visitante fala e a casa obedece ----------
@@ -310,6 +394,8 @@
                 if (/\b(cinema|filme)\b/.test(t)) return { cena: 'cinema' };
                 if (/\b(dormir|boa noite|vou deitar)\b/.test(t)) return { cena: 'dormir' };
                 if (/\b(cheguei|chegar em casa|chegando)\b/.test(t)) return { cena: 'chegar' };
+                if (/\b(vou sair|saindo|sair de casa|modo sair)\b/.test(t)) return { cena: 'sair' };
+                if (/\b(bom dia|acordar|acordei)\b/.test(t)) return { cena: 'acordar' };
                 // vale o verbo que aparece primeiro ("liga a luz para mim" = ligar)
                 var mDes = t.search(/(^para\b|\b(?:apaga|apague|apagar|desliga|desligue|desligar|fecha|feche|fechar|pare|parar|pausa|pause|pausar|desativa|desative|silencio)\b)/);
                 var mLig = t.search(/\b(acende|acenda|acender|liga|ligue|ligar|abre|abra|abrir|toca|toque|tocar|ativa|ative|ativar|coloca|coloque|bota)\b/);
@@ -317,16 +403,22 @@
                 var alvo = [];
                 Object.keys(APARELHOS).forEach(function (k) { if (APARELHOS[k].test(t)) alvo.push(k); });
                 if (!alvo.length) return null;
+                // "luz em 50%", "ar em 22 graus"
+                var num = t.match(/\b(\d{1,3})\b/);
+                if (num && !desligar && alvo.length === 1 && alvo[0] in valor) {
+                    var n = limitar(+num[1], alvo[0] === 'clima' ? 16 : 0, alvo[0] === 'clima' ? 30 : 100);
+                    return { alvo: alvo, on: n ? 1 : 0, valor: n };
+                }
                 return { alvo: alvo, on: desligar ? 0 : (ligar ? 1 : null) };
             }
             function executar(cmd) {
-                if (cmd.cena) { var c = painel.querySelector('.cena[data-cena="' + cmd.cena + '"]'); if (c) c.click(); return; }
-                pararCena();
-                painel.querySelectorAll('.cena').forEach(function (c) { c.classList.remove('ativa'); });
+                if (cmd.cena) { var c = painel.querySelector('.cena[data-cena="' + cmd.cena + '"]'); testados.voz = true; if (c) c.click(); return; }
+                pararCena(); semCena();
                 cmd.alvo.forEach(function (k) {
                     var b = painel.querySelector('.disp[data-disp="' + k + '"]');
-                    if (b) aplicar(b, cmd.on === null ? !b.classList.contains('on') : cmd.on);
+                    if (b) aplicar(b, cmd.on === null ? !b.classList.contains('on') : cmd.on, cmd.valor);
                 });
+                mostrarAjuste(cmd.alvo[0]); contarToque(cmd.alvo.concat('voz'));
             }
             // ---- nível da voz: a onda sobe conforme a pessoa fala ----
             // No computador lê o volume real do microfone; no celular (onde o microfone não pode
@@ -638,7 +730,7 @@
 
     // ---------- Saudação do painel pelo horário ----------
     var sd = document.getElementById('saudacao');
-    if (sd) { var h = new Date().getHours(); sd.textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', família 👋'; }
+    if (sd) { var h = new Date().getHours(); sd.textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', família'; }
 
     // ---------- Ano do rodapé ----------
     var ano = document.getElementById('ano');

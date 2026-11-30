@@ -311,23 +311,34 @@
                     <div class="col-lg-6 revela" style="--atraso: .15s">
                         <div class="painel-app" aria-label="Exemplo do aplicativo da casa">
                             <div class="painel-topo">
-                                <div><small>Minha casa</small><b id="saudacao">Olá, família 👋</b></div>
+                                <div><small>Minha casa<span class="painel-aviso" role="status"></span></small><b id="saudacao">Olá, família</b></div>
                                 <span class="painel-online"><span class="led"></span> Online</span>
                             </div>
-                            <div class="painel-cenas">
-                                <button type="button" class="cena ativa" data-cena="chegar"><i class="bi bi-house-heart"></i> Chegar em casa</button>
-                                <button type="button" class="cena" data-cena="cinema"><i class="bi bi-film"></i> Cinema</button>
-                                <button type="button" class="cena" data-cena="dormir"><i class="bi bi-moon-stars"></i> Dormir</button>
+                            <div class="painel-cenas" role="group" aria-label="Cenas">
+                                <button type="button" class="cena" data-cena="chegar" aria-pressed="false"><i class="bi bi-house-heart" aria-hidden="true"></i><span>Chegar</span></button>
+                                <button type="button" class="cena" data-cena="sair" aria-pressed="false"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Sair</span></button>
+                                <button type="button" class="cena" data-cena="cinema" aria-pressed="false"><i class="bi bi-film" aria-hidden="true"></i><span>Cinema</span></button>
+                                <button type="button" class="cena" data-cena="dormir" aria-pressed="false"><i class="bi bi-moon-stars" aria-hidden="true"></i><span>Dormir</span></button>
+                                <button type="button" class="cena" data-cena="acordar" aria-pressed="false"><i class="bi bi-sunrise" aria-hidden="true"></i><span>Acordar</span></button>
                             </div>
                             <div class="painel-grade">
-                                <button type="button" class="disp on" data-disp="luz"><i class="bi bi-lightbulb-fill"></i><span>Luzes da sala</span><small class="estado">Ligadas · 80%</small><span class="chave"></span></button>
-                                <button type="button" class="disp" data-disp="portao"><i class="bi bi-door-closed-fill"></i><span>Portão</span><small class="estado">Fechado</small><span class="chave"></span></button>
-                                <button type="button" class="disp on" data-disp="camera"><i class="bi bi-camera-video-fill"></i><span>Câmeras</span><small class="estado">4 gravando</small><span class="chave"></span></button>
-                                <button type="button" class="disp on" data-disp="clima"><i class="bi bi-thermometer-half"></i><span>Clima</span><small class="estado">23 °C</small><span class="chave"></span></button>
-                                <button type="button" class="disp on" data-disp="cortina"><i class="bi bi-window"></i><span>Cortinas</span><small class="estado">Abertas</small><span class="chave"></span></button>
-                                <button type="button" class="disp" data-disp="som"><i class="bi bi-music-note-beamed"></i><span>Som ambiente</span><small class="estado">Pausado</small><span class="chave"></span></button>
+                                <button type="button" class="disp on" aria-pressed="true" data-disp="luz"><span class="disp-ic"><i class="bi bi-lightbulb-fill" aria-hidden="true"></i></span><span class="disp-tx"><span class="disp-nome">Luzes</span><small class="estado">Em 80%</small></span></button>
+                                <button type="button" class="disp" aria-pressed="false" data-disp="portao"><span class="disp-ic"><i class="bi bi-door-closed-fill" aria-hidden="true"></i></span><span class="disp-tx"><span class="disp-nome">Portão</span><small class="estado">Fechado</small></span></button>
+                                <button type="button" class="disp on" aria-pressed="true" data-disp="camera"><span class="disp-ic"><i class="bi bi-camera-video-fill" aria-hidden="true"></i></span><span class="disp-tx"><span class="disp-nome">Câmeras</span><small class="estado">4 gravando</small></span></button>
+                                <button type="button" class="disp on" aria-pressed="true" data-disp="clima"><span class="disp-ic"><i class="bi bi-thermometer-half" aria-hidden="true"></i></span><span class="disp-tx"><span class="disp-nome">Clima</span><small class="estado">23 °C</small></span></button>
+                                <button type="button" class="disp on" aria-pressed="true" data-disp="cortina"><span class="disp-ic"><i class="bi bi-window" aria-hidden="true"></i></span><span class="disp-tx"><span class="disp-nome">Cortinas</span><small class="estado">Abertas</small></span></button>
+                                <button type="button" class="disp" aria-pressed="false" data-disp="som"><span class="disp-ic"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span><span class="disp-tx"><span class="disp-nome">Som</span><small class="estado">Pausado</small></span></button>
+                            </div>
+                            <div class="ajuste" aria-label="Ajuste do aparelho">
+                                <div class="aj" data-aj="luz"><label for="ajLuz">Intensidade da luz</label><output for="ajLuz">80%</output><input type="range" id="ajLuz" min="0" max="100" step="5" value="80"></div>
+                                <div class="aj" data-aj="cortina" hidden><label for="ajCortina">Abertura da cortina</label><output for="ajCortina">100%</output><input type="range" id="ajCortina" min="0" max="100" step="5" value="100"></div>
+                                <div class="aj aj-linha" data-aj="clima" hidden><span>Temperatura</span><div class="aj-passo"><button type="button" data-passo="-1" aria-label="Diminuir temperatura"><i class="bi bi-dash"></i></button><output>23 °C</output><button type="button" data-passo="1" aria-label="Aumentar temperatura"><i class="bi bi-plus"></i></button></div></div>
+                                <div class="aj aj-linha" data-aj="portao" hidden><span>Portão da garagem<small>Fecha sozinho após a entrada</small></span><svg class="aj-portao" viewBox="0 0 150 52" aria-hidden="true"><defs><clipPath id="vaoPortao"><rect x="16" y="8" width="118" height="40"/></clipPath><linearGradient id="chapa" x2="0" y2="1"><stop stop-color="#33445f"/><stop offset="1" stop-color="#1c293f"/></linearGradient></defs><rect x="16" y="8" width="118" height="40" fill="#0a101c"/><g clip-path="url(#vaoPortao)"><g class="ap-carro"><path d="M40,43 v-8 q0,-4 5,-5 l7,-2 l9,-9 q2,-2 5,-2 h18 q3,0 6,2 l11,9 l8,2 q5,1 5,5 v8 z" fill="#aebccd"/><path d="M62,28 l6,-6 q1,-1 3,-1 h4 v7 z M79,28 v-7 h5 q2,0 4,1 l8,6 z" fill="#1a2740"/><circle cx="55" cy="43" r="5.5"/><circle cx="97" cy="43" r="5.5"/><path d="M111,34 h3" stroke="#ffe3a3" stroke-width="3" stroke-linecap="round"/></g><g class="ap-folha"><rect x="16" y="8" width="118" height="40" fill="url(#chapa)"/><path d="M16,16 H134 M16,24 H134 M16,32 H134 M16,40 H134"/></g></g><path class="ap-moldura" d="M15,49 V7 H135 V49 M4,49 H146"/></svg></div>
+                                <div class="aj aj-linha" data-aj="camera" hidden><span><i class="aj-rec" aria-hidden="true"></i><span class="aj-tx">Gravação contínua</span></span><b>4 câmeras</b></div>
+                                <div class="aj aj-linha" data-aj="som" hidden><span>Na Gruta do Rei da Montanha</span><b>E. Grieg</b></div>
                             </div>
                             <div class="painel-rodape"><i class="bi bi-hand-index"></i> Toque para testar<span class="voz-ou"> ou</span> <button type="button" class="voz-btn" aria-label="Comando de voz: fale com a casa"><i class="bi bi-mic-fill"></i> Fale com a casa</button></div>
+                            <a href="#simulador" class="btn btn-neon painel-cta" id="painelCta" hidden>Quero isso na minha casa <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
