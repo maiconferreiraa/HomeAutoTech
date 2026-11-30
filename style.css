@@ -700,6 +700,8 @@ section { padding: 96px 0; position: relative; }
 .cidade-destaques b { display: block; font-family: 'Poppins', sans-serif; color: #fff; margin-bottom: 2px; }
 .cidade-destaques span { color: var(--suave); font-size: .95rem; }
 .cidade-depoimento { max-width: 760px; margin: 0 auto; }
+.cidade-depoimento.varios { max-width: none; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.cidade-depoimento.varios .testimonial-card { height: 100%; }
 .cidades-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .cidades-links a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto); text-decoration: none; font-size: .92rem; background: var(--vidro); }
 .cidades-links a:hover, .cidades-links a[aria-current] { border-color: var(--ciano); color: var(--ciano); }

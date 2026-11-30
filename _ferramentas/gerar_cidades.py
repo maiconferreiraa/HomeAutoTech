@@ -38,7 +38,14 @@ CIDADES = [
             ("water", "Piscina e área externa", "Bomba, aquecimento e iluminação da piscina em horários ou por voz."),
             ("shield-check", "Condomínios", "Projetos em casas de condomínio e o Sentinel para portarias."),
         ],
-        "depoimento": ("Contratar a Home Automation Technology foi a melhor decisão para a nossa casa. O nível de conforto e praticidade que ganhamos no dia a dia é surreal. A equipe foi extremamente profissional e atenciosa, desde o planejamento até a instalação final. Recomendo de olhos fechados!", "Hélio Ferreira", "Condomínio Estâncias da Serra, Lagoa Santa"),
+        "depoimentos": [
+            ("Contratar a Home Automation Technology foi a melhor decisão para a nossa casa. O nível de conforto e praticidade que ganhamos no dia a dia é surreal. A equipe foi extremamente profissional e atenciosa, desde o planejamento até a instalação final. Recomendo de olhos fechados!", "Hélio Ferreira", "Condomínio Estâncias da Serra, Lagoa Santa"),
+            ("A melhor empresa de automação residencial 👏🏻👏🏻👏🏻 Recomendo de olhos fechados!", "Rute Ester", "Avaliação no Google · Lagoa Santa"),
+            ("Muito, muito bom o seu trabalho. Recomendo a todos.", "Elaine Gonçalves", "Avaliação no Google · Lagoa Santa"),
+            ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google · Lagoa Santa"),
+            ("Parabéns, excelente profissional! Sério, responsável e inovador!", "Davidson Coelho", "Avaliação no Google · Lagoa Santa"),
+            ("Profissional super competente, honesto e com opções de produtos. Super indico.", "Flavio Rabelo", "Avaliação no Google · Lagoa Santa"),
+        ],
         "faq": [
             ("Vocês atendem todos os bairros de Lagoa Santa?", "Sim. Atendemos Lagoa Santa inteira, inclusive os condomínios fechados. Mande sua localização no WhatsApp e agendamos a visita."),
             ("Dá para automatizar a piscina?", "Sim. Ligamos a bomba, o aquecedor e a iluminação da piscina ao aplicativo, com horários automáticos e controle por voz."),
@@ -62,7 +69,13 @@ CIDADES = [
             ("door-open", "Portão e acesso", "Portão pelo app, fechadura digital e aviso quando alguém chega."),
             ("headset", "Pós-venda de verdade", "Suporte rápido de quem está na cidade vizinha."),
         ],
-        "depoimento": ("Desde o primeiro contato, o atendimento foi impecável. A equipe entendeu exatamente o que eu queria e superou todas as minhas expectativas. O pós-venda também é excelente, sempre dispostos a ajudar. Serviço de primeira qualidade!", "Gilberto B.", "Pedro Leopoldo"),
+        "depoimentos": [
+            ("Desde o primeiro contato, o atendimento foi impecável. A equipe entendeu exatamente o que eu queria e superou todas as minhas expectativas. O pós-venda também é excelente, sempre dispostos a ajudar. Serviço de primeira qualidade!", "Gilberto B.", "Pedro Leopoldo"),
+            ("Trabalho impecável, vale muito a pena contratar a Home Automation.", "Elisangela Barboza", "Avaliação no Google · Pedro Leopoldo"),
+            ("Atendimento nota mil: atencioso, tranquilo e super eficiente. Super recomendo.", "Joben Marques", "Avaliação no Google · Pedro Leopoldo"),
+            ("Trabalho de qualidade e excelência.", "Rogerio Barbosa Ferreira", "Avaliação no Google · Pedro Leopoldo"),
+            ("Com certeza o melhor 👏🏻👏🏻", "Fernanda", "Avaliação no Google · Pedro Leopoldo"),
+        ],
         "faq": [
             ("Vocês atendem Pedro Leopoldo e a zona rural?", "Sim. Atendemos a cidade e também sítios e chácaras da região. Mande a localização no WhatsApp para combinarmos a visita."),
             ("Dá para ver as câmeras do sítio pelo celular?", "Dá. Se o local tiver internet (fibra, rádio ou 4G), as câmeras ficam no aplicativo e avisam você quando detectam movimento."),
@@ -86,7 +99,9 @@ CIDADES = [
             ("key", "Fechadura digital", "Entre com senha, digital ou celular, e libere visitas de longe."),
             ("wifi", "Wi-Fi em toda a casa", "Rede em malha para câmeras e aparelhos nunca ficarem sem sinal."),
         ],
-        "depoimento": ("O serviço foi executado com excelência. O profissional demonstrou grande conhecimento e atenção aos detalhes, superando minhas expectativas.", "Anderson Marques", "Avaliação no Google"),
+        "depoimentos": [
+            ("O serviço foi executado com excelência. O profissional demonstrou grande conhecimento e atenção aos detalhes, superando minhas expectativas.", "Anderson Marques", "Avaliação no Google · Vespasiano"),
+        ],
         "faq": [
             ("Vocês atendem Vespasiano?", "Sim. Vespasiano faz parte da nossa área de atendimento. Mande seu bairro no WhatsApp e agendamos a visita."),
             ("Dá para automatizar apartamento alugado?", "Dá. Usamos dispositivos que saem com você na mudança, sem obra e sem marcas na parede."),
@@ -110,7 +125,7 @@ CIDADES = [
             ("bell", "Alertas no celular", "Movimento, porta aberta, vazamento ou falta de energia: você fica sabendo na hora."),
             ("phone", "Controle de longe", "Abra o portão para a diarista ou o jardineiro sem estar em casa."),
         ],
-        "depoimento": ("Profissional super competente, honesto e com opções de produtos. Super indico.", "Flavio Rabelo", "Avaliação no Google"),
+        "depoimento": ("Profissional super competente, honesto e com opções de produtos. Super indico.", "Flavio Rabelo", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("Vocês atendem Confins?", "Sim. Confins fica na nossa área de atendimento, ao lado de Lagoa Santa."),
             ("Consigo ver a casa quando estou viajando?", "Sim. Com internet em casa, você vê as câmeras, recebe alertas e controla luzes e portão de qualquer lugar do mundo."),
@@ -158,7 +173,9 @@ CIDADES = [
             ("phone", "Portão de longe", "Libere a entrada do caseiro ou de um prestador pelo app."),
             ("bell", "Alertas da casa", "Falta de energia, porta aberta ou vazamento: você fica sabendo na hora."),
         ],
-        "depoimento": ("Atendimento nota mil: atencioso, tranquilo e super eficiente. Super recomendo.", "Joben Marques", "Avaliação no Google"),
+        "depoimentos": [
+            ("Contratar a Home Automation Technology foi a melhor decisão para a nossa casa. O nível de conforto e praticidade que ganhamos no dia a dia é surreal. A equipe foi extremamente profissional e atenciosa, desde o planejamento até a instalação final. Recomendo de olhos fechados!", "Hélio Ferreira", "São José de Almeida"),
+        ],
         "faq": [
             ("Vocês atendem São José de Almeida?", "Sim. São José de Almeida faz parte da nossa área de atendimento, perto de Lagoa Santa. Mande sua localização no WhatsApp e agendamos a visita."),
             ("E se a internet do sítio for fraca?", "Avaliamos o sinal na visita técnica. As automações locais funcionam sem internet, e indicamos a melhor forma de levar conexão às câmeras."),
@@ -182,7 +199,7 @@ CIDADES = [
             ("sliders", "Cenas de iluminação", "\"Jantar\", \"Filme\", \"Boa noite\": a casa inteira muda com um comando."),
             ("snow", "Clima e cortinas", "Ar-condicionado e cortinas no app, em horários ou pela voz."),
         ],
-        "depoimento": ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google"),
+        "depoimento": ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("Vocês atendem todos os bairros de BH?", "Atendemos Belo Horizonte mediante agendamento. Mande seu bairro no WhatsApp e confirmamos a data da visita técnica."),
             ("Dá para automatizar apartamento sem obra?", "Na maioria dos casos, sim. Os interruptores touch inteligentes entram no lugar dos atuais, o ar e a TV são controlados por infravermelho e as cortinas que já existem ganham motor."),
@@ -239,7 +256,7 @@ SERVICOS = [
             ("bell", "Alertas na hora", "Movimento, porta aberta ou sensor disparado avisam no celular."),
             ("hdd", "Gravação local ou na nuvem", "Você escolhe onde ficam as imagens."),
         ],
-        "depoimento": ("Parabéns, excelente profissional! Sério, responsável e inovador!", "Davidson Coelho", "Avaliação no Google"),
+        "depoimento": ("Parabéns, excelente profissional! Sério, responsável e inovador!", "Davidson Coelho", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("As câmeras gravam sem internet?", "Com gravação local, sim. A internet só é necessária para ver as imagens de fora de casa."),
             ("Consigo ver as câmeras de mais de um celular?", "Sim. Toda a família pode ter acesso, cada um com o próprio login."),
@@ -265,7 +282,7 @@ SERVICOS = [
             ("key", "Acesso temporário", "Senhas que valem só no horário que você definir."),
             ("journal-text", "Histórico", "Saiba quem entrou e quando."),
         ],
-        "depoimento": ("Trabalho impecável, vale muito a pena contratar a Home Automation.", "Elisangela Barboza", "Avaliação no Google"),
+        "depoimento": ("Trabalho impecável, vale muito a pena contratar a Home Automation.", "Elisangela Barboza", "Avaliação no Google · Pedro Leopoldo"),
         "faq": [
             ("Funciona com o motor de portão que eu já tenho?", "Na maioria dos casos, sim. Instalamos um módulo no motor atual, sem trocar o portão."),
             ("E se acabar a bateria da fechadura digital?", "A fechadura avisa com antecedência quando a bateria está baixa e tem entrada de emergência para não deixar ninguém do lado de fora."),
@@ -291,7 +308,7 @@ SERVICOS = [
             ("clock", "Horários por cômodo", "Cada ambiente na temperatura certa, na hora certa."),
             ("lightning-charge", "Economia de energia", "Desliga sozinho quando não tem ninguém."),
         ],
-        "depoimento": ("Muito, muito bom o seu trabalho. Recomendo a todos.", "Elaine Gonçalves", "Avaliação no Google"),
+        "depoimento": ("Muito, muito bom o seu trabalho. Recomendo a todos.", "Elaine Gonçalves", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("Funciona com meu ar-condicionado atual?", "Na grande maioria, sim. Aparelhos com controle remoto infravermelho podem ser automatizados sem troca."),
             ("Preciso de um aparelho por cômodo?", "Um pequeno módulo em cada cômodo com ar-condicionado. Ele fica discreto, perto do aparelho."),
@@ -317,7 +334,7 @@ SERVICOS = [
             ("speaker", "Caixas discretas", "Embutidas no teto ou na parede, sem fios à mostra."),
             ("phone", "Pelo celular", "Spotify e outros apps, ou comandos de voz."),
         ],
-        "depoimento": ("A melhor empresa de automação residencial 👏🏻👏🏻👏🏻 Recomendo de olhos fechados!", "Rute Ester", "Avaliação no Google"),
+        "depoimento": ("A melhor empresa de automação residencial 👏🏻👏🏻👏🏻 Recomendo de olhos fechados!", "Rute Ester", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("Precisa quebrar parede ou forro?", "Depende do imóvel. Em casas em obra deixamos tudo embutido; em casas prontas usamos o forro ou soluções sem quebra."),
             ("Funciona na área externa e na piscina?", "Sim. Usamos caixas próprias para áreas externas, resistentes a sol e chuva."),
@@ -343,7 +360,7 @@ SERVICOS = [
             ("brightness-high", "Programadas pelo sol", "Abrem e fecham em horários ou conforme a luz."),
             ("mic", "Pela voz", "\"Alexa, fechar a cortina da sala.\""),
         ],
-        "depoimento": ("Trabalho de qualidade e excelência.", "Rogerio Barbosa Ferreira", "Avaliação no Google"),
+        "depoimento": ("Trabalho de qualidade e excelência.", "Rogerio Barbosa Ferreira", "Avaliação no Google · Pedro Leopoldo"),
         "faq": [
             ("Dá para automatizar a cortina que eu já tenho?", "Em muitos casos, sim. Avaliamos o trilho e o tecido na visita técnica."),
             ("E se faltar energia?", "A cortina pode ser aberta e fechada na mão, e volta a funcionar sozinha quando a energia volta."),
@@ -369,7 +386,7 @@ SERVICOS = [
             ("magic", "Cena \"Filme\"", "Luz, cortina, TV e som prontos com um toque."),
             ("controller", "Um controle só", "Tudo no celular ou em um único controle."),
         ],
-        "depoimento": ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google"),
+        "depoimento": ("Empresa séria e eficiente, trabalho de qualidade e profissionais qualificados. Super indico.", "Freitas", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("Preciso de uma sala só para o cinema?", "Não. A maioria dos projetos é na própria sala de TV, com caixas discretas."),
             ("Vocês aproveitam a TV e o som que eu já tenho?", "Avaliamos na visita. Muitas vezes dá para integrar o que você já tem e completar o resto."),
@@ -421,7 +438,7 @@ SERVICOS = [
             ("lightbulb", "Iluminação da piscina", "Cores e cenas para cada ocasião."),
             ("clock", "Filtragem programada", "A bomba roda sozinha no horário certo."),
         ],
-        "depoimento": ("Profissional super competente, honesto e com opções de produtos. Super indico.", "Flavio Rabelo", "Avaliação no Google"),
+        "depoimento": ("Profissional super competente, honesto e com opções de produtos. Super indico.", "Flavio Rabelo", "Avaliação no Google · Lagoa Santa"),
         "faq": [
             ("Funciona com a bomba e o quadro que eu já tenho?", "Na maioria dos casos, sim. Instalamos módulos no quadro da casa de máquinas."),
             ("Dá para programar a filtragem?", "Sim. A bomba liga e desliga sozinha nos horários que você definir."),
@@ -515,8 +532,12 @@ def pagina(c, tipo="cidade"):
     destaques = "\n".join(
         f'                            <li><i class="bi bi-{i}"></i><div><b>{t}</b><span>{d}</span></div></li>' for i, t, d in c["destaques"])
     servicos = cartoes([sv for sv in SERVICOS if sv is not c and (not cidade or sv["slug"] != "portaria-inteligente-condominio")])
-    dt, dn, do = c["depoimento"]
-    do_html = '<i class="bi bi-google"></i> Avaliação no Google' if do == "Avaliação no Google" else e(do)
+    deps = c.get("depoimentos") or [c["depoimento"]]   # uma cidade pode ter vários
+    origem = lambda o: ('<i class="bi bi-google"></i> ' if o.startswith("Avaliação no Google") else "") + e(o)
+    depoimentos = "\n".join(
+        f'''                    <div class="testimonial-card"><span class="aspas">“</span><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>{e(dt)}</p><span class="author">{e(dn)}</span><span class="origem">{origem(do)}</span></div>'''
+        for dt, dn, do in deps)
+    deps_cls = " varios" if len(deps) > 1 else ""
     faq = "\n".join(
         f'''                    <div class="accordion-item">
                         <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cf{n}" aria-expanded="false" aria-controls="cf{n}">{e(q)}</button></h3>
@@ -656,8 +677,8 @@ def pagina(c, tipo="cidade"):
                     <h2>Quem automatizou, recomenda</h2>
                     <p><span class="nota-google">★ 5,0</span> no Google, com todas as avaliações em 5 estrelas.</p>
                 </div>
-                <div class="cidade-depoimento revela">
-                    <div class="testimonial-card"><span class="aspas">“</span><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>{e(dt)}</p><span class="author">{e(dn)}</span><span class="origem">{do_html}</span></div>
+                <div class="cidade-depoimento{deps_cls} revela">
+{depoimentos}
                 </div>
                 <div class="text-center mt-4 revela">
                     <a href="/#depoimentos" class="btn btn-contorno"><i class="bi bi-chat-quote"></i> Ver todas as avaliações</a>
