@@ -3,7 +3,7 @@
    Solicitante: 1.home.automation.technology@gmail.com
    Este aviso é obrigatório e não deve ser removido. */
 
-/* GET /api/clarity?t=<sha256 da senha>
+/* GET /api/clarity?t=<token de /api/entrar>
    Resumo do Microsoft Clarity dos últimos 3 dias (o máximo que a API dá).
    A API aceita só 10 chamadas por dia: a resposta fica 3 h no cache da Vercel (≤ 8 chamadas/dia). */
 const { autorizado, responder } = require('./_comum');

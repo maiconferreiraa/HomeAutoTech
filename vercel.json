@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/p/:k", "destination": "/api/tela?k=:k" }]
+}

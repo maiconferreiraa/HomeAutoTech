@@ -1,15 +1,22 @@
-<!DOCTYPE html>
+/* AVISO DE PROVENIÊNCIA — Gerado no ambiente da Prime Holding.
+   Modelo: Claude Opus 5.5 (claude-opus-5-5)
+   Solicitante: 1.home.automation.technology@gmail.com
+   Este aviso é obrigatório e não deve ser removido. */
+
+/* HTML do painel, entregue só por /api/tela quando o endereço confere. */
+module.exports = String.raw`<!DOCTYPE html>
 <!-- AVISO DE PROVENIÊNCIA — Gerado no ambiente da Prime Holding.
      Modelo: Claude Opus 5.5 (claude-opus-5-5)
      Solicitante: 1.home.automation.technology@gmail.com
      Este aviso é obrigatório e não deve ser removido. -->
 <!-- Painel do site (2026-11-27): Google Analytics 4 + Search Console + Microsoft Clarity numa tela.
-     Dados vêm de /api/painel e /api/clarity (protegidos por senha). ?demo mostra dados de exemplo. -->
+     Dados vêm de /api/painel e /api/clarity (protegidos por senha). -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Painel do site · Home Automation Technology</title>
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +46,6 @@ a { color: var(--serie); }
 .seg button[aria-pressed="true"] { background: var(--painel-2); color: var(--texto); box-shadow: inset 0 0 0 1px var(--borda); }
 .btn-sec { background: var(--painel); border: 1px solid var(--borda); color: var(--suave); font: 500 .85rem 'Roboto'; padding: 8px 12px; border-radius: 9px; cursor: pointer; }
 .btn-sec:hover { color: var(--texto); }
-.selo-demo { background: #f59e0b; color: #1a1205; font-weight: 700; font-size: .75rem; letter-spacing: .04em; padding: 4px 9px; border-radius: 6px; }
 
 /* grade de cartões */
 .grade { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
@@ -116,7 +122,6 @@ tr:hover td { background: rgba(255,255,255,.02); }
             <div class="sub" id="atualizado">Carregando…</div>
         </div>
         <div class="dir">
-            <span class="selo-demo" id="seloDemo" hidden>DADOS DE EXEMPLO</span>
             <div class="seg" role="group" aria-label="Período">
                 <button type="button" data-dias="7">7 dias</button>
                 <button type="button" data-dias="28" aria-pressed="true">28 dias</button>
@@ -132,8 +137,7 @@ tr:hover td { background: rgba(255,255,255,.02); }
 <script>
 (function () {
     'use strict';
-    var DEMO = /[?&]demo\b/.test(location.search);
-    var CHAVE = 'hatPainelT';
+    var CHAVE = 'hatPainelS2';
     var dias = 28, token = null;
     try { token = localStorage.getItem(CHAVE); } catch (e) {}
 
@@ -167,14 +171,19 @@ tr:hover td { background: rgba(255,255,255,.02); }
     }
 
     // ---------- login ----------
-    async function sha256(txt) {
-        var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
-        return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
-    }
     function mostrarLogin(msg) { $('telaPainel').hidden = true; $('telaLogin').hidden = false; $('erroLogin').textContent = msg || ''; $('senha').focus(); }
     $('formLogin').addEventListener('submit', async function (e) {
         e.preventDefault();
-        token = await sha256($('senha').value);
+        var bt = e.target.querySelector('button'); bt.disabled = true;
+        try {
+            var r = await fetch('/api/entrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ senha: $('senha').value }) });
+            var j = await r.json();
+            if (r.status === 429) return mostrarLogin('Muitas tentativas. Tente de novo em ' + j.minutos + ' min.');
+            if (r.status === 401) return mostrarLogin('Senha incorreta.');
+            if (!r.ok) return mostrarLogin('Não foi possível entrar agora.');
+            token = j.token;
+        } catch (err) { return mostrarLogin('Sem conexão. Tente de novo.'); }
+        finally { bt.disabled = false; $('senha').value = ''; }
         try { localStorage.setItem(CHAVE, token); } catch (err) {}
         iniciar();
     });
@@ -189,8 +198,8 @@ tr:hover td { background: rgba(255,255,255,.02); }
     });
 
     function iniciar() {
-        if (!DEMO && !token) return mostrarLogin();
-        $('telaLogin').hidden = true; $('telaPainel').hidden = false; $('seloDemo').hidden = !DEMO;
+        if (!token) return mostrarLogin();
+        $('telaLogin').hidden = true; $('telaPainel').hidden = false;
         carregar();
     }
 
@@ -204,16 +213,13 @@ tr:hover td { background: rgba(255,255,255,.02); }
         $('conteudo').innerHTML = '<div class="carregando s12">Carregando dados…</div>';
         var p, c;
         try {
-            if (DEMO) { p = demoPainel(dias); c = demoClarity(); }
-            else {
-                var res = await Promise.all([
-                    buscar('/api/painel?dias=' + dias + '&t=' + token),
-                    buscar('/api/clarity?t=' + token).catch(function (e) { return { ok: false, erro: String(e.message) }; })
-                ]);
-                p = res[0]; c = res[1];
-            }
+            var res = await Promise.all([
+                buscar('/api/painel?dias=' + dias + '&t=' + token),
+                buscar('/api/clarity?t=' + token).catch(function (e) { return { ok: false, erro: String(e.message) }; })
+            ]);
+            p = res[0]; c = res[1];
         } catch (e) {
-            if (e.message === 'senha') { try { localStorage.removeItem(CHAVE); } catch (x) {} return mostrarLogin('Senha incorreta.'); }
+            if (e.message === 'senha') { try { localStorage.removeItem(CHAVE); } catch (x) {} token = null; return mostrarLogin('Entre de novo.'); }
             $('conteudo').innerHTML = '<div class="c s12 aviso">Não foi possível carregar: ' + esc(e.message) + '</div>';
             return;
         }
@@ -345,38 +351,10 @@ tr:hover td { background: rgba(255,255,255,.02); }
         if (a.ok) grafLinha($('grafLinha'), a.dados.serie);
     }
 
-    // ---------- dados de exemplo (?demo) ----------
-    function rnd(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
-    function demoPainel(d) {
-        var r = rnd(d), serie = [], hoje = new Date();
-        for (var i = d - 1; i >= 0; i--) {
-            var dt = new Date(hoje); dt.setDate(dt.getDate() - i);
-            var base = 18 + (d - i) * 0.25 + (dt.getDay() === 0 || dt.getDay() === 6 ? -6 : 3);
-            serie.push({ data: dt.toISOString().slice(0, 10).replace(/-/g, ''), usuarios: Math.max(2, Math.round(base + r() * 12)) });
-        }
-        var soma = serie.reduce(function (a, s) { return a + s.usuarios; }, 0);
-        var k = d / 28;
-        return { dias: d, geradoEm: new Date().toISOString(),
-            analytics: { ok: true, dados: {
-                totais: { atual: { usuarios: soma, sessoes: Math.round(soma * 1.3) }, anterior: { usuarios: Math.round(soma * 0.82), sessoes: Math.round(soma * 1.05) } },
-                eventos: { atual: { contato: Math.round(41 * k), generate_lead: Math.round(6 * k) }, anterior: { contato: Math.round(33 * k), generate_lead: Math.round(7 * k) } },
-                serie: serie,
-                canais: [{ nome: 'Organic Search', valor: Math.round(310 * k) }, { nome: 'Direct', valor: Math.round(180 * k) }, { nome: 'Organic Social', valor: Math.round(140 * k) }, { nome: 'Referral', valor: Math.round(22 * k) }, { nome: 'Unassigned', valor: Math.round(9 * k) }],
-                paginas: [{ nome: '/', valor: Math.round(620 * k) }, { nome: '/automacao-residencial-lagoa-santa/', valor: Math.round(140 * k) }, { nome: '/automacao-residencial-pedro-leopoldo/', valor: Math.round(55 * k) }, { nome: '/obrigado.html', valor: Math.round(12 * k) }, { nome: '/automacao-residencial-vespasiano/', valor: Math.round(31 * k) }].sort(function (a, b) { return b.valor - a.valor; }),
-                botoes: [{ nome: 'whatsapp_flutuante', valor: Math.round(15 * k) }, { nome: 'whatsapp_simulador', valor: Math.round(10 * k) }, { nome: 'whatsapp_hero', valor: Math.round(8 * k) }, { nome: 'whatsapp_cidade_lagoa_santa', valor: Math.round(5 * k) }, { nome: 'whatsapp_contato', valor: Math.round(3 * k) }],
-                botoesErro: null } },
-            searchConsole: { ok: true, dados: {
-                periodo: { startDate: new Date(Date.now() - (d + 1) * 864e5).toISOString().slice(0, 10), endDate: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10) },
-                totais: { cliques: Math.round(96 * k), impressoes: Math.round(2140 * k), ctr: 0.045, posicao: 11.4 },
-                buscas: [{ nome: 'home automation technology', cliques: Math.round(38 * k), impressoes: Math.round(90 * k), posicao: 1.2 }, { nome: 'automação residencial lagoa santa', cliques: Math.round(21 * k), impressoes: Math.round(410 * k), posicao: 4.8 }, { nome: 'automação residencial', cliques: Math.round(7 * k), impressoes: Math.round(820 * k), posicao: 18.3 }, { nome: 'casa inteligente lagoa santa', cliques: Math.round(5 * k), impressoes: Math.round(130 * k), posicao: 6.1 }, { nome: 'automação pedro leopoldo', cliques: Math.round(3 * k), impressoes: Math.round(60 * k), posicao: 7.9 }],
-                paginas: [{ nome: 'https://www.homeautotech.com.br/', cliques: Math.round(62 * k), impressoes: Math.round(1300 * k), posicao: 9.2 }, { nome: 'https://www.homeautotech.com.br/automacao-residencial-lagoa-santa/', cliques: Math.round(24 * k), impressoes: Math.round(520 * k), posicao: 5.3 }, { nome: 'https://www.homeautotech.com.br/automacao-residencial-pedro-leopoldo/', cliques: Math.round(6 * k), impressoes: Math.round(170 * k), posicao: 8.4 }] } }
-        };
-    }
-    function demoClarity() { return { ok: true, sessoes: 64, rolagemMedia: 58.2, tempoAtivoSeg: 74, raivaPct: 1.6, mortoPct: 7.8 }; }
-
     window.addEventListener('resize', function () { var g = $('grafLinha'); if (g && g.__serie) grafLinha(g, g.__serie); });
     iniciar();
 })();
 </script>
 </body>
 </html>
+`;

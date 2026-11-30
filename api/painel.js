@@ -3,7 +3,7 @@
    Solicitante: 1.home.automation.technology@gmail.com
    Este aviso é obrigatório e não deve ser removido. */
 
-/* GET /api/painel?dias=7|28|90&t=<sha256 da senha>
+/* GET /api/painel?dias=7|28|90&t=<token de /api/entrar>
    Junta Google Analytics 4 + Search Console numa resposta só. Cache de 1 h na Vercel. */
 const { autorizado, responder, postGoogle, seguro, SITE_SC } = require('./_comum');
 

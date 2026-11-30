@@ -15,13 +15,23 @@ const crypto = require('crypto');
 
 const SITE_SC = 'https://www.homeautotech.com.br/';
 
-// O navegador manda sha256(senha) em ?t=. A URL entra na chave do cache da Vercel,
-// então só quem tem a senha recebe a resposta guardada.
+// Token da sessão: HMAC da senha com a chave privada da conta de serviço. Só o servidor
+// consegue calcular, então não dá para testar senhas direto nas rotas de dados nem no cache
+// da Vercel (a URL com ?t= entra na chave do cache). Trocar a senha invalida as sessões.
+let sessaoCache = null;
+function tokenSessao() {
+    if (sessaoCache) return sessaoCache;
+    const senha = process.env.PAINEL_SENHA;
+    if (!senha || !process.env.GOOGLE_SA_JSON) return null;
+    try {
+        const chave = lerJsonConta(process.env.GOOGLE_SA_JSON).private_key;
+        if (!chave) return null;
+        return (sessaoCache = crypto.createHmac('sha256', chave).update('painel-sessao:' + senha).digest('hex'));
+    } catch (e) { return null; }
+}
 function autorizado(req) {
-    const senha = process.env.PAINEL_SENHA || '';
-    const t = String((req.query && req.query.t) || '');
-    if (!senha || t.length !== 64) return false;
-    const esperado = crypto.createHash('sha256').update(senha).digest('hex');
+    const t = String((req.query && req.query.t) || ''), esperado = tokenSessao();
+    if (!esperado || !/^[0-9a-f]{64}$/.test(t)) return false;
     return crypto.timingSafeEqual(Buffer.from(t), Buffer.from(esperado));
 }
 
@@ -90,4 +100,4 @@ async function seguro(promessa) {
     catch (e) { return { ok: false, erro: String(e.message || e) }; }
 }
 
-module.exports = { autorizado, responder, postGoogle, seguro, SITE_SC };
+module.exports = { autorizado, tokenSessao, responder, postGoogle, seguro, SITE_SC };
