@@ -75,6 +75,8 @@ CIDADES = [
             ("Atendimento nota mil: atencioso, tranquilo e super eficiente. Super recomendo.", "Joben Marques", "Avaliação no Google · Pedro Leopoldo"),
             ("Trabalho de qualidade e excelência.", "Rogerio Barbosa Ferreira", "Avaliação no Google · Pedro Leopoldo"),
             ("Com certeza o melhor 👏🏻👏🏻", "Fernanda", "Avaliação no Google · Pedro Leopoldo"),
+            ("Melhor serviço, qualidade, pontualidade, tudo de bom! Obrigada pelo ótimo serviço, Home Automation.", "Patrícia Pires", "Avaliação no Google · Pedro Leopoldo"),
+            ("Atendimento ao cliente excelente. Serviço impecável.", "Lourdes Barbosa", "Avaliação no Google · Pedro Leopoldo"),
         ],
         "faq": [
             ("Vocês atendem Pedro Leopoldo e a zona rural?", "Sim. Atendemos a cidade e também sítios e chácaras da região. Mande a localização no WhatsApp para combinarmos a visita."),
@@ -149,7 +151,7 @@ CIDADES = [
             ("door-open", "Portão no celular", "Abra para quem chegou sem sair do sofá, ou de longe."),
             ("lightbulb", "Luz externa automática", "Acende ao anoitecer e apaga sozinha, sem esquecer ligada."),
         ],
-        "depoimento": ("Melhor serviço, qualidade, pontualidade, tudo de bom! Obrigada pelo ótimo serviço, Home Automation.", "Patrícia Pires", "Avaliação no Google"),
+        "depoimento": ("Melhor serviço, qualidade, pontualidade, tudo de bom! Obrigada pelo ótimo serviço, Home Automation.", "Patrícia Pires", "Avaliação no Google · Pedro Leopoldo"),
         "faq": [
             ("Vocês atendem São José da Lapa?", "Sim. São José da Lapa faz parte da nossa área de atendimento, entre Lagoa Santa e Vespasiano. Mande seu bairro no WhatsApp e agendamos a visita."),
             ("Dá para automatizar sem quebrar parede?", "Na maioria das casas, sim. Os interruptores touch inteligentes entram no lugar dos atuais, e câmeras e sensores podem ser sem fio."),
@@ -230,7 +232,7 @@ SERVICOS = [
             ("clock", "Horários e sensores", "Acende ao anoitecer, apaga quando o cômodo fica vazio."),
             ("mic", "Pela voz", "Alexa e Google Assistente controlam tudo."),
         ],
-        "depoimento": ("Atendimento ao cliente excelente. Serviço impecável.", "Lourdes Barbosa", "Avaliação no Google"),
+        "depoimento": ("Atendimento ao cliente excelente. Serviço impecável.", "Lourdes Barbosa", "Avaliação no Google · Pedro Leopoldo"),
         "faq": [
             ("Preciso trocar os interruptores?", "Sim. Trabalhamos com interruptores touch inteligentes, instalados nas mesmas caixinhas dos atuais, sem quebrar parede. Em alguns casos, colocamos um módulo atrás do interruptor touch."),
             ("Funciona se a internet cair?", "Sim. As cenas e os interruptores funcionam na rede da casa. Só o controle de fora de casa espera a internet voltar."),
