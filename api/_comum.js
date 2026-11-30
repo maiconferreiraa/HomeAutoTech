@@ -38,9 +38,11 @@ function autorizado(req) {
 function responder(res, status, corpo, cacheSeg) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('X-Robots-Tag', 'noindex');
-    res.setHeader('Cache-Control', status === 200 && cacheSeg
-        ? `private, max-age=0, s-maxage=${cacheSeg}, stale-while-revalidate=${cacheSeg}`
-        : 'no-store');
+    // Navegador: nunca guarda. CDN da Vercel: cabeçalho próprio, só nas respostas boas e autorizadas
+    // ("private" no Cache-Control impediria o cache na CDN; a Vercel não repassa este ao navegador).
+    const guardar = status === 200 && cacheSeg;
+    res.setHeader('Cache-Control', guardar ? 'private, no-cache' : 'no-store');
+    if (guardar) res.setHeader('Vercel-CDN-Cache-Control', `max-age=${cacheSeg}`);
     res.status(status).send(JSON.stringify(corpo));
 }
 
